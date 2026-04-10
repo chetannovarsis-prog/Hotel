@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-luxury-gold: #C8A97E;
+  --color-luxury-black: #1A1A1A;
+  --color-luxury-bg: #F8F6F2;
+  --color-sidebar-bg: #111111;
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+:root {
+  --primary: #C8A97E;
+  --secondary: #1A1A1A;
+  --bg-premium: #F8F6F2;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-premium);
+  color: var(--secondary);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Luxury Scrolled Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 169, 126, 0.2);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 169, 126, 0.5);
+}
+
+/* Sidebar Custom Classes */
+.sidebar-active {
+  background: rgba(200, 169, 126, 0.1);
+  color: #C8A97E !important;
+  border-left: 3px solid #C8A97E;
+  box-shadow: inset 10px 0 20px -10px rgba(200, 169, 126, 0.1);
+}
+
+/* Luxury Input Styles */
+.luxury-input {
+  @apply w-full bg-white border border-gray-200 rounded-2xl px-5 py-4 outline-none transition-all duration-300;
+}
+.luxury-input:focus {
+  @apply border-luxury-gold ring-4 ring-luxury-gold/5 shadow-lg shadow-gold/5;
+}
+
+/* Luxury Button Gradient */
+.btn-gold {
+  background: linear-gradient(135deg, #C8A97E 0%, #B69566 100%);
+  @apply text-white shadow-lg shadow-luxury-gold/20 hover:shadow-xl hover:shadow-luxury-gold/30 active:scale-[0.98] transition-all duration-300;
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Toastify Customization */
+.Toastify__toast {
+  border-radius: 20px !important;
+  font-family: var(--font-sans) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05) !important;
+}
+
+.Toastify__toast--success {
+  background: #C8A97E !important;
+}
+
+@layer components {
+  /* Placeholder for potential utilities */
+}

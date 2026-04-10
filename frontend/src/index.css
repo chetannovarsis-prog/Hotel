@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #c5a059; /* Luxury Gold */
+  --color-secondary: #fdfaf5; /* Creamy White */
+  --color-accent: #111111; /* Deep Black */
+  
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  @apply bg-secondary text-accent font-sans;
+}
+
+h1, h2, h3, h4, .font-luxury {
+  @apply font-serif;
+}
+
+.luxury-gradient {
+  background: linear-gradient(135deg, #c5a059 0%, #ecd4a1 100%);
+}
+
+.glass-nav {
+  @apply bg-white/80 backdrop-blur-md border-b border-white/20;
+}
+
+/* Custom button */
+.btn-luxury {
+  @apply px-8 py-3 bg-primary text-white font-semibold transition-all duration-300 hover:bg-accent hover:shadow-lg active:scale-95;
+}

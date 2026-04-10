@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+}
+
+enum EnquiryStatus {
+  PENDING
+  CONTACTED
+}
+
+enum EventType {
+  WEDDING
+  MEETING
+  CELEBRATION
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      Role     @default(ADMIN)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Room {
+  id          String   @id @default(uuid())
+  name        String
+  type        String // Deluxe, Premium, Suite
+  description String
+  images      String[] // Array of image URLs from Cloudinary
+  features    String[] // AC, WiFi, TV, etc.
+  size        String
+  occupancy   String
+  price       Float?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Event {
+  id          String    @id @default(uuid())
+  type        EventType
+  title       String
+  description String
+  images      String[]
+  venues      String[] // Sky Mahal, Rani Mahal, etc.
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model GalleryItem {
+  id        String   @id @default(uuid())
+  url       String
+  category  String // Rooms, Food, Banquets, etc.
+  label     String? // For external venue attribution
+  createdAt DateTime @default(now())
+}
+
+model Blog {
+  id          String   @id @default(uuid())
+  title       String
+  content     String
+  image       String
+  seoTitle    String?
+  seoDesc     String?
+  author      String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Enquiry {
+  id                         String        @id @default(uuid())
+  name                       String
+  phone                      String
+  email                      String?
+  eventType                  String
+  message                    String
+  status                     EnquiryStatus @default(PENDING)
+  outdoorDisclaimerAccepted  Boolean      @default(false)
+  createdAt                  DateTime      @default(now())
+}
+
+model Testimonial {
+  id        String   @id @default(uuid())
+  name      String
+  rating    Int      @default(5)
+  comment   String
+  image     String?
+  createdAt DateTime @default(now())
+}
