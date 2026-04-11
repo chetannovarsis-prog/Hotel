@@ -12,7 +12,8 @@ import {
   ShieldCheck,
   MapPin,
   Star,
-  Info
+  Info,
+  Plane
 } from 'lucide-react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination, Navigation } from 'swiper/modules';
@@ -50,7 +51,7 @@ const Home = () => {
     { icon: <Car size={32} />, title: 'Valet Parking', desc: 'Secure parking with dedicated valet assistance.' },
     { icon: <Coffee size={32} />, title: 'Complimentary Breakfast', desc: 'Start your day with a rich buffet spread.' },
     { icon: <Clock size={32} />, title: '24/7 Room Service', desc: 'Exquisite dining available around the clock.' },
-    { icon: <ShieldCheck size={32} />, title: 'Round-The-Clock Security', desc: 'Your safety is our utmost priority.' },
+    { icon: <Car size={32} />, title: 'Pick Up & Drop', desc: 'We\'ll pick you up from the airport while you relax.' },
     { icon: <MapPin size={32} />, title: 'Prime Location', desc: 'Situated in the heart of the wedding district.' },
   ];
 
