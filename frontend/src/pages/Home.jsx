@@ -286,7 +286,7 @@ const Home = () => {
             autoplay={{ delay: 5000 }}
             pagination={{ clickable: true }}
             loop
-            className="pb-16"
+            className="pb-12"
           >
             {[
               { text: "The service at Hotel Green was exceptional. Our wedding was handled with such professionalism and elegance. The catering by Swad Mahal was the talk of the town!", author: "Rajesh & Sunita Sharma", type: "Wedding Clients" },
@@ -294,7 +294,7 @@ const Home = () => {
               { text: "Hosting our 25th anniversary at the Sky Mahal Banquet was magical. The decor, the food, and the sheer grandeur of the place left us breathless.", author: "Anita Desai", type: "Event Host" }
             ].map((test, i) => (
               <SwiperSlide key={i}>
-                <div className="px-4 md:px-12">
+                <div className="px-4 md:px-12 pb-10">
                   <div className="flex justify-center mb-8 text-primary">
                     <Star fill="currentColor" size={24} className="mx-1" />
                     <Star fill="currentColor" size={24} className="mx-1" />
