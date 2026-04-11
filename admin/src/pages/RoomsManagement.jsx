@@ -17,8 +17,10 @@ import {
   Wind,
   Tv,
   Coffee,
-  Check
+  Check,
+  Bed 
 } from 'lucide-react';
+import LuxurySelect from '../components/LuxurySelect';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -60,7 +62,7 @@ const RoomsManagement = () => {
       const response = await axios.get(`${API_BASE_URL}/api/rooms`);
       setRooms(response.data);
     } catch (error) {
-      toast.error('Failed to fetch rooms');
+      console.error('Failed to fetch rooms');
     } finally {
       setLoading(false);
     }
@@ -142,18 +144,17 @@ const RoomsManagement = () => {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          <div className="flex items-center gap-2">
-            <Filter size={18} className="text-gray-400" />
-            <select 
-              className="bg-gray-50 border-transparent rounded-2xl px-6 py-4 text-sm font-semibold outline-none focus:bg-white focus:border-luxury-gold/20 cursor-pointer"
+          <div className="flex items-center gap-2 min-w-[200px]">
+            <LuxurySelect 
               value={filterType}
-              onChange={(e) => setFilterType(e.target.value)}
-            >
-              <option value="All">All Categories</option>
-              <option value="Deluxe">Deluxe Room</option>
-              <option value="Premium">Premium Room</option>
-              <option value="Suite">Luxury Suite</option>
-            </select>
+              onChange={(val) => setFilterType(val)}
+              options={[
+                { value: 'All', label: 'All Categories' },
+                { value: 'Deluxe', label: 'Deluxe Room' },
+                { value: 'Premium', label: 'Premium Room' },
+                { value: 'Suite', label: 'Luxury Suite' }
+              ]}
+            />
           </div>
         </div>
 
@@ -255,12 +256,11 @@ const RoomsManagement = () => {
         {isModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-luxury-black/60 backdrop-blur-md">
             <motion.div 
-              initial={{ opacity: 0, scale: 0.9, y: 30 }}
+              initial={{ opacity: 0, scale: 0.95, y: 40 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 30 }}
-              className="bg-white rounded-[2.5rem] w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl relative"
+              exit={{ opacity: 0, scale: 0.95, y: 40 }}
+              className="bg-white rounded-[2.5rem] w-full max-w-5xl h-[85vh] flex flex-col overflow-hidden shadow-2xl relative"
             >
-              <div className="flex flex-col h-full">
                 {/* Modal Header */}
                 <div className="px-10 py-8 border-b border-gray-50 flex justify-between items-center sticky top-0 bg-white z-10">
                   <div>
@@ -293,16 +293,16 @@ const RoomsManagement = () => {
                         required
                       />
                       <div className="space-y-2">
-                        <label className="text-[10px] uppercase tracking-[2px] text-gray-400 font-bold mb-2 block">Room Tier</label>
-                        <select 
-                          className="w-full bg-gray-50/50 border border-gray-100 rounded-xl px-4 py-4 outline-none transition-all focus:bg-white focus:border-luxury-gold/30 appearance-none font-medium"
+                        <LuxurySelect 
+                          label="Room Tier"
                           value={formData.type}
-                          onChange={(e) => setFormData({...formData, type: e.target.value})}
-                        >
-                          <option value="Deluxe">Deluxe Room</option>
-                          <option value="Premium">Premium Room</option>
-                          <option value="Suite">Luxury Suite</option>
-                        </select>
+                          onChange={(val) => setFormData({...formData, type: val})}
+                          options={[
+                            { value: 'Deluxe', label: 'Deluxe Room' },
+                            { value: 'Premium', label: 'Premium Room' },
+                            { value: 'Suite', label: 'Luxury Suite' }
+                          ]}
+                        />
                       </div>
                     </div>
 
@@ -419,11 +419,10 @@ const RoomsManagement = () => {
                     {editingRoom ? 'Commit Changes' : 'Publish Collection'}
                   </button>
                 </div>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
     </div>
   );
 };

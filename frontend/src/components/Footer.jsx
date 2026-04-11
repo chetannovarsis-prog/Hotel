@@ -15,7 +15,7 @@ const Twitter = ({ size = 24 }) => (
 
 const Footer = () => {
   return (
-    <footer className="bg-accent text-white pt-16 pb-8">
+    <footer id="enquire" className="bg-accent text-white pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Logo & About */}
@@ -48,7 +48,7 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-serif font-semibold mb-6 text-white uppercase tracking-widest">Quick Links</h3>
             <ul className="space-y-4">
-              {['Home', 'Rooms', 'Events', 'Dining', 'Gallery', 'Blog'].map((item) => (
+              {['Home', 'Rooms', 'Events', 'Dining', 'Gallery', 'Blog', 'About', 'Careers'].map((item) => (
                 <li key={item}>
                   <Link to={`/${item.toLowerCase() === 'home' ? '' : item.toLowerCase()}`} className="text-gray-400 hover:text-primary transition-colors text-sm">
                     {item}
@@ -86,9 +86,15 @@ const Footer = () => {
             </Link>
           </div>
         </div>
-        <p className=" text-center border-t border-gray-800 py-8 text-xs text-gray-400">
-            Disclaimer : Some outdoor venues are independently managed. We provide catering and coordination services for these locations.
-          </p>
+        {/* Outdoor Venue Disclaimer */}
+        <div className="border-t border-gray-800 pt-8 mt-4 mb-6">
+          <div className="flex items-start gap-3 bg-white/[0.03] border border-white/5 p-5 rounded-sm">
+            <svg className="w-4 h-4 text-primary shrink-0 mt-0.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <p className="text-xs text-gray-500 leading-relaxed">
+              <strong className="text-gray-400">Disclaimer:</strong> Some outdoor venues (including Lotus Garden and Royal Garden) are independently owned and managed. <strong className="text-gray-400">Hotel Green provides catering, decoration, and coordination services</strong> for these venues. Venue booking and billing are handled directly by the respective venue owners.
+            </p>
+          </div>
+        </div>
         <div className=" flex flex-col pt-8 md:flex-row justify-between items-center space-y-4 md:space-y-0 text-xs text-gray-500">
           <p>© 2026 Hotel Green. All rights reserved.</p>
           <div className="flex space-x-6">

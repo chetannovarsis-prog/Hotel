@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { toast } from 'react-toastify';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Trash2, Calendar, MapPin, Tag, X, Loader2, Info } from 'lucide-react';
+import { Plus, Trash2, Calendar, MapPin, Tag, X, Loader2, Info, Users } from 'lucide-react';
+import LuxurySelect from '../components/LuxurySelect';
 
 const EventsManagement = () => {
   const [events, setEvents] = useState([]);
@@ -13,15 +14,19 @@ const EventsManagement = () => {
     type: 'WEDDING',
     description: '',
     venues: '',
+    capacity: '',
     images: ''
   });
   const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
   const fetchEvents = async () => {
     try {
+      console.log('DEBUG: Fetching events from:', `${API_BASE_URL}/api/events`);
       const response = await axios.get(`${API_BASE_URL}/api/events`);
+      console.log('DEBUG: Fetch events success:', response.data.length, 'records');
       setEvents(response.data);
     } catch (error) {
+      console.error('DEBUG: Fetch Events Error:', error.response?.status, error.response?.data?.message || error.message);
       toast.error('Failed to fetch event types');
     } finally {
       setLoading(false);
@@ -44,7 +49,7 @@ const EventsManagement = () => {
       });
       toast.success('Grand event type integrated');
       setIsModalOpen(false);
-      setFormData({ title: '', type: 'WEDDING', description: '', venues: '', images: '' });
+      setFormData({ title: '', type: 'WEDDING', description: '', venues: '', capacity: '', images: '' });
       fetchEvents();
     } catch (error) {
       toast.error('Integration failed');
@@ -87,7 +92,7 @@ const EventsManagement = () => {
             <thead className="text-[10px] uppercase font-bold text-gray-400 tracking-widest border-b border-gray-50">
               <tr>
                 <th className="px-8 py-8">Event Identity</th>
-                <th className="px-8 py-8 text-center">Protocol Tier</th>
+                <th className="px-8 py-8 text-center">Protocol Tier / Capacity</th>
                 <th className="px-8 py-8">Assigned Venues</th>
                 <th className="px-8 py-8 text-right">Actions</th>
               </tr>
@@ -125,9 +130,17 @@ const EventsManagement = () => {
                     <div className="text-[10px] text-gray-400 font-medium italic mt-1 max-w-sm line-clamp-1">{event.description}</div>
                   </td>
                   <td className="px-8 py-8 text-center">
-                    <span className="px-4 py-1.5 bg-luxury-gold/10 text-luxury-gold border border-luxury-gold/20 rounded-full text-[9px] font-bold uppercase tracking-[2px]">
-                      {event.type}
-                    </span>
+                    <div className="flex flex-col items-center gap-2">
+                      <span className="px-4 py-1.5 bg-luxury-gold/10 text-luxury-gold border border-luxury-gold/20 rounded-full text-[9px] font-bold uppercase tracking-[2px]">
+                        {event.type}
+                      </span>
+                      {event.capacity && (
+                        <div className="flex items-center gap-1.5 text-gray-400">
+                          <Users size={10} className="text-luxury-gold" />
+                          <span className="text-[10px] font-semibold">{event.capacity}</span>
+                        </div>
+                      )}
+                    </div>
                   </td>
                   <td className="px-8 py-8">
                     <div className="flex flex-wrap gap-2 max-w-xs">
@@ -160,9 +173,8 @@ const EventsManagement = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-[2.5rem] w-full max-w-xl shadow-2xl relative overflow-hidden"
+              className="bg-white rounded-[2.5rem] w-full max-w-xl h-[90vh] flex flex-col overflow-hidden shadow-2xl relative"
             >
-              <div className="flex flex-col h-full max-h-[90vh]">
                 <div className="px-10 py-8 border-b border-gray-50 flex justify-between items-center bg-white sticky top-0 z-10">
                   <div>
                     <h3 className="text-2xl font-serif font-bold text-luxury-black">Refine Event Protocol</h3>
@@ -183,16 +195,24 @@ const EventsManagement = () => {
                     />
                   </div>
                   
+                  <LuxurySelect 
+                    label="Protocol Category"
+                    options={[
+                      { value: 'WEDDING', label: 'Wedding' },
+                      { value: 'MEETING', label: 'Meeting' },
+                      { value: 'CELEBRATION', label: 'Celebration' }
+                    ]}
+                    value={formData.type}
+                    onChange={(val) => setFormData({...formData, type: val})}
+                  />
+
                   <div className="space-y-2">
-                    <label className="text-[10px] uppercase tracking-[2px] text-gray-400 font-bold ml-1">Protocol Category</label>
-                    <select 
-                      className="w-full px-5 py-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:border-luxury-gold/30 outline-none transition-all appearance-none font-bold text-xs uppercase tracking-widest"
-                      value={formData.type} onChange={(e) => setFormData({...formData, type: e.target.value})}
-                    >
-                      <option value="WEDDING">Wedding</option>
-                      <option value="MEETING">Meeting</option>
-                      <option value="CELEBRATION">Celebration</option>
-                    </select>
+                    <label className="text-[10px] uppercase tracking-[2px] text-gray-400 font-bold ml-1">Guest Capacity</label>
+                    <input 
+                      type="text" placeholder="e.g. 100-300 Guests" 
+                      className="w-full px-5 py-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:border-luxury-gold/30 outline-none transition-all duration-300 font-serif text-sm font-bold"
+                      value={formData.capacity} onChange={(e) => setFormData({...formData, capacity: e.target.value})}
+                    />
                   </div>
 
                   <div className="space-y-2">
@@ -233,11 +253,10 @@ const EventsManagement = () => {
                     Establish Event Protocol
                   </button>
                 </div>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
     </div>
   );
 };

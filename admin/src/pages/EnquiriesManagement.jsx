@@ -23,13 +23,23 @@ const EnquiriesManagement = () => {
 
   const fetchEnquiries = async () => {
     try {
+      setLoading(true);
       const token = localStorage.getItem('hotel_admin_token');
+      console.log('DEBUG: Fetching enquiries from:', `${API_BASE_URL}/api/enquiries`);
+      console.log('DEBUG: Token presence:', !!token);
+      
       const response = await axios.get(`${API_BASE_URL}/api/enquiries`, {
         headers: { Authorization: `Bearer ${token}` }
       });
+      console.log('DEBUG: Fetch Success:', response.data.length, 'records');
       setEnquiries(response.data);
     } catch (error) {
-      toast.error('Failed to fetch leads');
+      console.error('DEBUG: Fetch Enquiries Error:', error.response?.status, error.response?.data?.message || error.message);
+      if (error.response?.status === 401) {
+        toast.error('Session expired. Please log out and log in again.');
+      } else {
+        toast.error('Failed to fetch leads');
+      }
     } finally {
       setLoading(false);
     }

@@ -23,6 +23,7 @@ const Navbar = () => {
     { name: 'Gallery', path: '/gallery' },
     { name: 'Blog', path: '/blog' },
     { name: 'About', path: '/about' },
+    { name: 'Careers', path: '/careers' },
   ];
 
   const isHome = location.pathname === '/';

@@ -3,6 +3,7 @@ import axios from 'axios';
 import { toast } from 'react-toastify';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Trash2, Image as ImageIcon, X, Loader2 } from 'lucide-react';
+import LuxurySelect from '../components/LuxurySelect';
 
 const GalleryManagement = () => {
   const [items, setItems] = useState([]);
@@ -11,14 +12,14 @@ const GalleryManagement = () => {
   const [formData, setFormData] = useState({ url: '', category: 'Rooms', label: '' });
   const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
-  const categories = ['Rooms', 'Food', 'Banquets', 'Outdoor Events', 'Decoration'];
+  const categories = ['Rooms', 'Food', 'Banquets', 'Indoor Events', 'Outdoor Events', 'Side Decoration'];
 
   const fetchGallery = async () => {
     try {
       const response = await axios.get(`${API_BASE_URL}/api/cms/gallery`);
       setItems(response.data);
     } catch (error) {
-      toast.error('Failed to fetch gallery');
+      console.error('Failed to fetch gallery');
     } finally {
       setLoading(false);
     }
@@ -120,9 +121,8 @@ const GalleryManagement = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-[2.5rem] w-full max-w-md shadow-2xl relative overflow-hidden"
+              className="bg-white rounded-[2.5rem] w-full max-w-md h-[85vh] flex flex-col overflow-hidden shadow-2xl relative"
             >
-              <div className="flex flex-col h-full max-h-[85vh]">
                 <div className="px-10 py-8 border-b border-gray-50 flex justify-between items-center bg-white sticky top-0 z-10">
                   <div>
                     <h3 className="text-2xl font-serif font-bold text-luxury-black">New Visual Asset</h3>
@@ -142,15 +142,12 @@ const GalleryManagement = () => {
                       value={formData.url} onChange={(e) => setFormData({...formData, url: e.target.value})} 
                     />
                   </div>
-                  <div className="space-y-2">
-                    <label className="text-[10px] uppercase tracking-[2px] text-gray-400 font-bold ml-1">Experience Tier</label>
-                    <select 
-                      className="w-full px-5 py-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:border-luxury-gold/30 outline-none transition-all appearance-none font-bold uppercase text-[10px] tracking-widest text-gray-600" 
-                      value={formData.category} onChange={(e) => setFormData({...formData, category: e.target.value})}
-                    >
-                      {categories.map(cat => <option key={cat} value={cat}>{cat}</option>)}
-                    </select>
-                  </div>
+                  <LuxurySelect 
+                    label="Experience Tier"
+                    value={formData.category}
+                    onChange={(val) => setFormData({...formData, category: val})}
+                    options={categories.map(cat => ({ value: cat, label: cat }))}
+                  />
                   <div className="space-y-2 pb-4">
                     <label className="text-[10px] uppercase tracking-[2px] text-gray-400 font-bold ml-1">Asset Narrative (Optional)</label>
                     <input 
@@ -166,11 +163,10 @@ const GalleryManagement = () => {
                     Integrate into Portfolio
                   </button>
                 </div>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
     </div>
   );
 };

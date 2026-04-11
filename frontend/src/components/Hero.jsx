@@ -61,7 +61,8 @@ const Hero = () => {
                       <Phone size={20} /> Call Now
                     </a>
                     <a
-                      href="#"
+                      href="https://wa.me/919876543210"
+                      target="_blank" rel="noopener noreferrer"
                       className="flex items-center justify-center gap-2 bg-primary text-white px-8 py-4 rounded-sm font-bold uppercase tracking-widest hover:bg-accent transition-all"
                     >
                       <MessageSquare size={20} /> WhatsApp Now

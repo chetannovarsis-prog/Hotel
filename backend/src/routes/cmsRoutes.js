@@ -1,7 +1,7 @@
 const express = require('express');
 const {
   getGallery, createGalleryItem, deleteGalleryItem,
-  getBlogs, createBlog,
+  getBlogs, createBlog, updateBlog, deleteBlog,
   getTestimonials, createTestimonial
 } = require('../controllers/cmsController');
 const { protect, admin } = require('../middlewares/authMiddleware');

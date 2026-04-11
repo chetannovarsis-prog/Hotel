@@ -54,7 +54,7 @@ h1, h2, h3, h4, .font-serif {
   @apply w-full bg-white border border-gray-200 rounded-2xl px-5 py-4 outline-none transition-all duration-300;
 }
 .luxury-input:focus {
-  @apply border-luxury-gold ring-4 ring-luxury-gold/5 shadow-lg shadow-gold/5;
+  @apply border-luxury-gold ring-4 ring-luxury-gold/5 shadow-lg shadow-luxury-gold/5;
 }
 
 /* Luxury Button Gradient */

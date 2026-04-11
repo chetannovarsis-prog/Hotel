@@ -3,18 +3,21 @@ const prisma = require('../config/db');
 // --- EVENT CONTROLLER ---
 const getEvents = async (req, res) => {
   try {
+    console.log('DEBUG: GET /api/events hit');
     const events = await prisma.event.findMany();
+    console.log(`DEBUG: Successfully fetched ${events.length} events`);
     res.json(events);
   } catch (error) {
+    console.error('DEBUG: Prisma error in getEvents:', error.message);
     res.status(500).json({ message: error.message });
   }
 };
 
 const createEvent = async (req, res) => {
   try {
-    const { type, title, description, images, venues } = req.body;
+    const { type, title, description, images, venues, capacity } = req.body;
     const event = await prisma.event.create({
-      data: { type, title, description, images, venues }
+      data: { type, title, description, images, venues, capacity }
     });
     res.status(201).json(event);
   } catch (error) {
@@ -59,11 +62,14 @@ const createEnquiry = async (req, res) => {
 
 const getEnquiries = async (req, res) => {
   try {
+    console.log('DEBUG: Fetching enquiries from database...');
     const enquiries = await prisma.enquiry.findMany({
       orderBy: { createdAt: 'desc' }
     });
+    console.log(`DEBUG: Successfully fetched ${enquiries.length} enquiries.`);
     res.json(enquiries);
   } catch (error) {
+    console.error('DEBUG: Prisma Error fetching enquiries:', error.message);
     res.status(500).json({ message: error.message });
   }
 };

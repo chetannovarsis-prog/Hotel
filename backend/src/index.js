@@ -6,7 +6,6 @@ const cors = require('cors');
 const helmet = require('helmet');
 const authRoutes = require('./routes/authRoutes');
 const roomRoutes = require('./routes/roomRoutes');
-const eventRoutes = require('./routes/eventRoutes');
 const enquiryRoutes = require('./routes/enquiryRoutes');
 const cmsRoutes = require('./routes/cmsRoutes');
 
@@ -20,7 +19,6 @@ app.use(express.json());
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/rooms', roomRoutes);
-app.use('/api/events', eventRoutes);
 app.use('/api/enquiries', enquiryRoutes);
 app.use('/api/cms', cmsRoutes);
 

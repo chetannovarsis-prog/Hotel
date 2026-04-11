@@ -5,10 +5,10 @@ import {
   MessageSquare, 
   TrendingUp, 
   Plus, 
-  Clock,
-  ArrowRight,
   TrendingDown,
-  Activity
+  Activity,
+  MapPin,
+  ArrowRight
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -45,7 +45,6 @@ const Dashboard = () => {
   const [stats, setStats] = useState({
     enquiries: 0,
     rooms: 0,
-    events: 0,
     blogs: 0
   });
 
@@ -53,7 +52,6 @@ const Dashboard = () => {
     setStats({
       enquiries: 12,
       rooms: 8,
-      events: 5,
       blogs: 3
     });
   }, []);
@@ -76,10 +74,10 @@ const Dashboard = () => {
           positive={true}
         />
         <LuxuryDashboardCard 
-          title="Grand Events" 
-          value={stats.events} 
-          icon={<Clock size={24} />} 
-          trend="7 fully booked"
+          title="Premier Venues" 
+          value="7" 
+          icon={<MapPin size={24} />} 
+          trend="Curated Portfolio"
           positive={true}
         />
         <LuxuryDashboardCard 

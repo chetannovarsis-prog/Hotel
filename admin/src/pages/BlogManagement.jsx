@@ -27,7 +27,7 @@ const BlogManagement = () => {
       const response = await axios.get(`${API_BASE_URL}/api/cms/blogs`);
       setBlogs(response.data);
     } catch (error) {
-      toast.error('Failed to fetch articles');
+      console.error('Failed to fetch articles');
     } finally {
       setLoading(false);
     }
@@ -178,9 +178,8 @@ const BlogManagement = () => {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="bg-white rounded-[2.5rem] w-full max-w-3xl max-h-[90vh] overflow-hidden shadow-2xl relative"
+              className="bg-white rounded-[2.5rem] w-full max-w-3xl h-[90vh] flex flex-col overflow-hidden shadow-2xl relative"
             >
-              <div className="flex flex-col h-full">
                 <div className="px-10 py-8 border-b border-gray-50 flex justify-between items-center bg-white sticky top-0 z-10">
                   <div>
                     <h3 className="text-2xl font-serif font-bold text-luxury-black">
@@ -255,11 +254,10 @@ const BlogManagement = () => {
                     {editingBlog ? 'Commit Narrative Changes' : 'Release Final Narrative'}
                   </button>
                 </div>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
     </div>
   );
 };

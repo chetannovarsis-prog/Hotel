@@ -1,8 +1,24 @@
 import { Link } from 'react-router-dom';
 import Hero from '../components/Hero';
-import { Wifi, Tv, Coffee, Utensils, Calendar, Camera, Star, CheckCircle2 } from 'lucide-react';
+import { 
+  Wifi, 
+  Tv, 
+  Coffee, 
+  Utensils, 
+  CheckCircle2, 
+  ArrowRight,
+  Car,
+  Clock,
+  ShieldCheck,
+  MapPin,
+  Star,
+  Info
+} from 'lucide-react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, Pagination } from 'swiper/modules';
+import { Autoplay, Pagination, Navigation } from 'swiper/modules';
+
+
+// Since Swiper styles are imported in main or Hero, we can just use the components.
 
 const Home = () => {
   const rooms = [
@@ -11,70 +27,90 @@ const Home = () => {
       name: 'Deluxe Room',
       image: '/assets/room-deluxe.png',
       price: '4,500',
-      info: 'Comfortable stay with modern amenities.'
+      info: 'Comfortable stay with modern amenities, perfect for short visits.'
     },
     {
       id: 2,
       name: 'Premium Room',
       image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&q=80&w=800',
       price: '6,500',
-      info: 'Spacious room with a beautiful city view.'
+      info: 'Spacious room with a beautiful city view and premium decor.'
     },
     {
       id: 3,
-      name: 'Luxury Suite',
+      name: 'Suite Room',
       image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80&w=800',
       price: '10,500',
-      info: 'The ultimate luxury experience with premium decor.'
+      info: 'The ultimate luxury experience with an expansive living area.'
     }
   ];
 
+  const facilities = [
+    { icon: <Wifi size={32} />, title: 'High-Speed Wi-Fi', desc: 'Complimentary premium internet across the hotel.' },
+    { icon: <Car size={32} />, title: 'Valet Parking', desc: 'Secure parking with dedicated valet assistance.' },
+    { icon: <Coffee size={32} />, title: 'Complimentary Breakfast', desc: 'Start your day with a rich buffet spread.' },
+    { icon: <Clock size={32} />, title: '24/7 Room Service', desc: 'Exquisite dining available around the clock.' },
+    { icon: <ShieldCheck size={32} />, title: 'Round-The-Clock Security', desc: 'Your safety is our utmost priority.' },
+    { icon: <MapPin size={32} />, title: 'Prime Location', desc: 'Situated in the heart of the wedding district.' },
+  ];
+
+  const galleryImages = [
+    'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8aG90ZWx8ZW58MHx8MHx8fDA%3D',
+    'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&q=80'
+  ];
+
   return (
-    <div>
+    <div className="bg-secondary min-h-screen">
       <Hero />
 
       {/* Intro Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 text-center" data-aos="fade-up">
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-6 text-center" data-aos="fade-up">
           <h2 className="text-primary font-luxury text-xl mb-4 tracking-widest uppercase">Welcome To Hotel Green</h2>
           <h3 className="text-4xl md:text-5xl font-luxury text-accent mb-8 leading-tight">
-            Luxury Stay & grand Weddings<br />In The Heart Of The City
+            Comfortable Stay & Elegant Events<br />In The Heart Of The City
           </h3>
-          <p className="max-w-3xl mx-auto text-gray-600 leading-relaxed text-lg">
-            Whether you're looking for a comfortable stay, planning a corporate meeting, or dreaming of a grand wedding, Hotel Green provides the perfect blend of elegance and hospitality.
+          <p className="max-w-3xl mx-auto text-gray-600 leading-relaxed text-lg font-light">
+            Whether you're looking for a comfortable stay, planning a corporate meeting, or dreaming of a grand wedding, Hotel Green provides the perfect blend of elegance and exceptional hospitality.
           </p>
         </div>
       </section>
 
-      {/* Featured Rooms */}
-      <section className="py-20 bg-secondary">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex justify-between items-end mb-12" data-aos="fade-right">
+      {/* Rooms Overview */}
+      <section className="py-24 bg-secondary">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6" data-aos="fade-right">
             <div>
-              <h2 className="text-primary font-luxury tracking-widest uppercase mb-2">Accommodations</h2>
-              <h3 className="text-4xl font-luxury text-accent">Rooms & Suites</h3>
+              <h2 className="text-primary font-luxury tracking-[0.2em] uppercase mb-4 text-sm font-bold">Accommodations</h2>
+              <h3 className="text-4xl md:text-5xl font-luxury text-accent">Signature Rooms</h3>
             </div>
-            <Link to="/rooms" className="text-primary font-semibold hover:underline flex items-center gap-2 mb-2">
-              View All Rooms →
+            <Link to="/rooms" className="btn-luxury inline-flex items-center gap-2">
+              Explore All Rooms <ArrowRight size={18} />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {rooms.map((room) => (
-              <div key={room.id} className="bg-white group cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-500" data-aos="fade-up" data-aos-delay={room.id * 100}>
-                <div className="relative overflow-hidden h-72">
+              <div key={room.id} className="bg-white group cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-500 rounded-sm overflow-hidden" data-aos="fade-up" data-aos-delay={room.id * 100}>
+                <div className="relative overflow-hidden h-80">
                   <img src={room.image} alt={room.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                  <div className="absolute top-4 right-4 bg-white/90 px-3 py-1 text-sm font-bold text-accent">
+                  <div className="absolute top-6 right-6 bg-white/95 px-4 py-2 text-sm font-bold text-accent tracking-widest shadow-lg">
                     ₹{room.price} / Night
                   </div>
                 </div>
-                <div className="p-8">
-                  <h4 className="text-2xl font-luxury mb-4 text-accent">{room.name}</h4>
-                  <p className="text-gray-500 text-sm mb-6 leading-relaxed">{room.info}</p>
-                  <div className="flex gap-4 text-primary border-t pt-6">
-                    <Wifi size={18} />
-                    <Tv size={18} />
-                    <Coffee size={18} />
+                <div className="p-10">
+                  <h4 className="text-3xl font-luxury mb-4 text-accent group-hover:text-primary transition-colors">{room.name}</h4>
+                  <p className="text-gray-500 text-sm mb-8 leading-relaxed font-light">{room.info}</p>
+                  <div className="flex justify-between items-center text-primary border-t border-gray-100 pt-6">
+                    <div className="flex gap-4">
+                      <Wifi size={20} />
+                      <Tv size={20} />
+                      <Coffee size={20} />
+                    </div>
+                    <Link to="/rooms" className="text-xs uppercase tracking-widest font-bold hover:text-accent transition-colors">Details →</Link>
                   </div>
                 </div>
               </div>
@@ -84,84 +120,149 @@ const Home = () => {
       </section>
 
       {/* Events & Venues Highlight */}
-      <section className="py-20 bg-accent text-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col lg:flex-row items-center gap-16">
+      <section className="py-24 bg-accent text-white overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-20">
           <div className="lg:w-1/2" data-aos="fade-right">
-            <h2 className="text-primary font-luxury tracking-widest uppercase mb-4">Events & Venues</h2>
-            <h3 className="text-4xl md:text-5xl font-luxury mb-8">Host Grand Weddings Up To 1000+ Guests</h3>
-            <p className="text-gray-400 mb-8 leading-relaxed">
-              Our spectacular venues, including Sky Mahal and Rani Mahal, provide the perfect backdrop for your most cherished moments. 
-              We also offer catering and coordination for premium outdoor venues like Lotus Garden and Royal Garden.
+            <h2 className="text-primary font-luxury tracking-[0.2em] uppercase mb-4 text-sm font-bold">Grand Celebrations</h2>
+            <h3 className="text-4xl md:text-5xl font-luxury mb-8 leading-tight">Host Spectacular Events Up To 1000+ Guests</h3>
+            <p className="text-gray-300 mb-8 leading-relaxed font-light text-lg">
+              We specialize in grand outdoor weddings and premium large-scale setups. Partner with us for a seamless, majestic event experience.
             </p>
-            <ul className="space-y-4 mb-10">
-              <li className="flex items-center gap-3"><CheckCircle2 className="text-primary" /> Indoor Venues (Sky Mahal, Rani Mahal)</li>
-              <li className="flex items-center gap-3"><CheckCircle2 className="text-primary" /> Outdoor Partner Venues (Lotus Garden)</li>
-              <li className="flex items-center gap-3"><CheckCircle2 className="text-primary" /> Custom Decor & In-house Catering</li>
-            </ul>
-            <Link to="/events" className="btn-luxury inline-block">Explore Venues</Link>
+            
+            <div className="bg-white/5 border border-white/10 p-6 rounded-lg mb-10">
+              <h4 className="text-primary font-bold uppercase tracking-widest text-sm mb-4 border-b border-white/10 pb-4">Our Venue Portfolio</h4>
+              <ul className="space-y-4">
+                <li className="flex items-start gap-4">
+                  <CheckCircle2 className="text-primary shrink-0 mt-1" size={20} /> 
+                  <span className="text-gray-300 font-light text-sm">Indoor Extravaganza: Sky Mahal & Rani Mahal</span>
+                </li>
+                <li className="flex items-start gap-4">
+                  <CheckCircle2 className="text-primary shrink-0 mt-1" size={20} /> 
+                  <span className="text-white font-medium text-sm">Grand Lawn Weddings: Lotus Garden & Royal Garden</span>
+                </li>
+                <li className="flex items-start gap-4">
+                  <Info className="text-primary/60 shrink-0 mt-1" size={18} /> 
+                  <span className="text-gray-400 italic text-xs leading-relaxed">
+                    Note: You can join the independently owned Lotus & Royal Gardens based on their availability. We handle complete catering and elite decor.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <Link to="/events" className="btn-luxury inline-flex items-center gap-2">
+              View Event Spaces <ArrowRight size={18} />
+            </Link>
           </div>
           <div className="lg:w-1/2 relative" data-aos="fade-left">
-            <div className="relative z-10 rounded-sm overflow-hidden border-8 border-white/10">
-              <img src="/assets/hero-3.png" alt="Wedding Event" className="w-full" />
+            <div className="relative z-10 rounded-sm overflow-hidden border-8 border-white/10 shadow-2xl">
+              <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80" alt="Wedding Event Setup" className="w-full object-cover h-[600px] hover:scale-105 transition-transform duration-1000" />
             </div>
-            <div className="absolute -bottom-6 -right-6 w-64 h-64 bg-primary/20 -z-10"></div>
+            
+            {/* Design Accent Box */}
+            <div className="absolute -bottom-10 -left-10 bg-primary p-8 text-center text-white font-serif z-20 shadow-2xl">
+              <span className="block text-4xl mb-2">1000+</span>
+              <span className="text-xs uppercase tracking-widest font-sans">Guest Capacity<br/>Lawns</span>
+            </div>
+            <div className="absolute -top-6 -right-6 w-64 h-64 bg-primary/20 -z-10 rounded-full blur-3xl"></div>
           </div>
         </div>
       </section>
 
-      {/* Dining Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col lg:flex-row-reverse items-center gap-16">
+      {/* Dining & Catering Section */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row-reverse items-center gap-20">
           <div className="lg:w-1/2" data-aos="fade-left">
-            <h2 className="text-primary font-luxury tracking-widest uppercase mb-4">Dining Experience</h2>
-            <h3 className="text-4xl md:text-5xl font-luxury text-accent mb-8">Swad Mahal Restaurant</h3>
-            <p className="text-gray-600 mb-8 leading-relaxed">
-              Indulge in a culinary journey at Swad Mahal, where we serve authentic flavors prepared by master chefs. 
-              We also provide premium indoor and outdoor catering services for all types of events.
+            <h2 className="text-primary font-luxury tracking-[0.2em] uppercase mb-4 text-sm font-bold">Culinary Excellence</h2>
+            <h3 className="text-4xl md:text-5xl font-luxury text-accent mb-8 leading-tight">Exquisite Dining & Masters Of Catering</h3>
+            <p className="text-gray-600 mb-8 leading-relaxed font-light text-lg">
+              Indulge in a sensory culinary journey. From intimate dinners to grand banquets, our master chefs curate menus that elevate every occasion.
             </p>
-            <Link to="/dining" className="btn-luxury inline-block">View Menu</Link>
+            
+            <ul className="space-y-6 mb-10">
+              <li className="flex items-center gap-4 text-accent font-medium text-lg">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary"><Utensils size={20} /></div>
+                The Swad Mahal (Our Signature Restaurant)
+              </li>
+              <li className="flex items-center gap-4 text-accent font-medium text-lg">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary"><Coffee size={20} /></div>
+                Hotel Indoor & Banquet Catering
+              </li>
+              <li className="flex items-center gap-4 text-accent font-medium text-lg">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary"><Car size={20} /></div>
+                Premium Outdoor Catering
+              </li>
+            </ul>
+
+            <Link to="/dining" className="btn-luxury inline-flex items-center gap-2">Discover Menus <ArrowRight size={18} /></Link>
           </div>
           <div className="lg:w-1/2" data-aos="fade-right">
-            <div className="grid grid-cols-2 gap-4">
-              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=400" alt="Restaurant 1" className="rounded-sm shadow-lg h-48 w-full object-cover" />
-              <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&q=80&w=400" alt="Restaurant 2" className="rounded-sm shadow-lg mt-8 h-48 w-full object-cover" />
-              <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=400" alt="Food 1" className="rounded-sm shadow-lg h-48 w-full object-cover" />
-              <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=400" alt="Food 2" className="rounded-sm shadow-lg mt-8 h-48 w-full object-cover" />
+            <div className="grid grid-cols-2 gap-6 relative">
+              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=400" alt="Restaurant Interior" className="rounded-sm shadow-xl h-64 w-full object-cover"  />
+              <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=400" alt="Gourmet Food" className="rounded-sm shadow-xl mt-12 h-64 w-full object-cover" />
+              
+              {/* Decorative center badge */}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-white rounded-full flex items-center justify-center shadow-2xl border-4 border-secondary z-10 text-primary">
+                <Star size={32} />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-20 bg-secondary">
-        <div className="max-w-7xl mx-auto px-4 text-center mb-16" data-aos="fade-up">
-          <h2 className="text-primary font-luxury tracking-widest uppercase mb-4">Guest Reviews</h2>
-          <h3 className="text-4xl font-luxury text-accent">What Our Clients Say</h3>
+      {/* Hotel Facilities / USP */}
+      <section className="py-24 bg-secondary">
+        <div className="max-w-7xl mx-auto px-6 text-center">
+          <div className="mb-16" data-aos="fade-up">
+            <h2 className="text-primary font-luxury tracking-[0.2em] uppercase mb-4 text-sm font-bold">Key Highlights</h2>
+            <h3 className="text-4xl md:text-5xl font-luxury text-accent">Our Hotel Facilities</h3>
+            <div className="w-24 h-1 bg-primary mx-auto mt-6 opacity-30"></div>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16">
+            {facilities.map((fac, idx) => (
+              <div key={idx} className="flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay={idx * 100}>
+                <div className="w-20 h-20 rounded-full border border-primary/20 bg-white flex items-center justify-center text-primary mb-6 transition-transform duration-500 group-hover:scale-110 shadow-sm group-hover:shadow-primary/20 group-hover:border-primary">
+                  {fac.icon}
+                </div>
+                <h4 className="text-xl font-serif text-accent mb-3">{fac.title}</h4>
+                <p className="text-gray-500 font-light text-sm">{fac.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
-        
-        <div className="max-w-4xl mx-auto px-4" data-aos="zoom-in">
+      </section>
+
+      {/* Gallery Preview : Stories of Luxury */}
+      <section className="py-24 bg-accent overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 mb-16 flex flex-col md:flex-row justify-between items-end gap-6" data-aos="fade-down">
+          <div>
+            <h2 className="text-primary font-luxury tracking-[0.2em] uppercase mb-4 text-sm font-bold">Gallery Preview</h2>
+            <h3 className="text-4xl md:text-5xl font-luxury text-white">Stories of Luxury - Watch Our Journey</h3>
+          </div>
+          <Link to="/gallery" className="text-primary uppercase tracking-widest font-bold text-xs hover:text-white transition-colors border-b border-primary pb-1">
+            View Full Gallery
+          </Link>
+        </div>
+
+        <div className="w-full" data-aos="fade-in">
           <Swiper
             modules={[Autoplay, Pagination]}
-            autoplay={{ delay: 4000 }}
-            pagination={{ clickable: true }}
-            loop
-            className="pb-16"
+            spaceBetween={0}
+            slidesPerView={1}
+            breakpoints={{
+              640: { slidesPerView: 2 },
+              1024: { slidesPerView: 3 },
+              1440: { slidesPerView: 4 }
+            }}
+            loop={true}
+            autoplay={{ delay: 3000, disableOnInteraction: false }}
+            className="w-full"
           >
-            {[1, 2, 3].map((i) => (
+            {galleryImages.map((img, i) => (
               <SwiperSlide key={i}>
-                <div className="text-center bg-white p-12 shadow-xl border-t-8 border-primary">
-                  <div className="flex justify-center mb-6 text-primary">
-                    <Star fill="currentColor" />
-                    <Star fill="currentColor" />
-                    <Star fill="currentColor" />
-                    <Star fill="currentColor" />
-                    <Star fill="currentColor" />
-                  </div>
-                  <p className="text-xl italic text-gray-700 leading-relaxed mb-8">
-                    "The service at Hotel Green was exceptional. Our wedding was handle with such professionalism and elegance. The food by Swad Mahal was the talk of the town!"
-                  </p>
-                  <h5 className="font-bold text-accent uppercase tracking-widest">— Rajesh & Sunita Sharma</h5>
-                  <p className="text-sm text-primary mt-1">Wedding Clients</p>
+                <div className="h-96 relative group cursor-pointer overflow-hidden border-r border-white/10">
+                  <img src={img} alt="Gallery item" className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 opacity-70 group-hover:opacity-100" />
+                  <div className="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors duration-500"></div>
                 </div>
               </SwiperSlide>
             ))}
@@ -169,20 +270,72 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Call to Action */}
+      {/* Testimonials */}
+      <section className="py-24 bg-white relative">
+        {/* Background decorative quote mark */}
+        <div className="absolute top-10 left-10 text-[20rem] text-secondary font-serif leading-none opacity-50 pointer-events-none select-none">"</div>
+        
+        <div className="max-w-4xl mx-auto px-6 relative z-10 text-center" data-aos="zoom-in">
+          <div className="mb-12">
+            <h2 className="text-primary font-luxury tracking-[0.2em] uppercase mb-4 text-sm font-bold">Guest Reviews</h2>
+            <h3 className="text-4xl font-luxury text-accent">What Our Clients Say</h3>
+          </div>
+          
+          <Swiper
+            modules={[Autoplay, Pagination]}
+            autoplay={{ delay: 5000 }}
+            pagination={{ clickable: true }}
+            loop
+            className="pb-16"
+          >
+            {[
+              { text: "The service at Hotel Green was exceptional. Our wedding was handled with such professionalism and elegance. The catering by Swad Mahal was the talk of the town!", author: "Rajesh & Sunita Sharma", type: "Wedding Clients" },
+              { text: "A truly luxurious stay. The suite room was immaculate, and the valet and 24/7 room service made our corporate retreat perfectly flawless.", author: "Vikram Mehta", type: "Corporate Guest" },
+              { text: "Hosting our 25th anniversary at the Sky Mahal Banquet was magical. The decor, the food, and the sheer grandeur of the place left us breathless.", author: "Anita Desai", type: "Event Host" }
+            ].map((test, i) => (
+              <SwiperSlide key={i}>
+                <div className="px-4 md:px-12">
+                  <div className="flex justify-center mb-8 text-primary">
+                    <Star fill="currentColor" size={24} className="mx-1" />
+                    <Star fill="currentColor" size={24} className="mx-1" />
+                    <Star fill="currentColor" size={24} className="mx-1" />
+                    <Star fill="currentColor" size={24} className="mx-1" />
+                    <Star fill="currentColor" size={24} className="mx-1" />
+                  </div>
+                  <p className="text-xl md:text-2xl italic text-gray-700 leading-relaxed mb-10 font-light">
+                    "{test.text}"
+                  </p>
+                  <h5 className="font-bold text-accent uppercase tracking-[0.2em]">{test.author}</h5>
+                  <div className="text-sm text-primary mt-2 flex items-center justify-center gap-2">
+                    <div className="w-4 h-[1px] bg-primary"></div>
+                    <span>{test.type}</span>
+                    <div className="w-4 h-[1px] bg-primary"></div>
+                  </div>
+                </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
+      </section>
+
+      {/* Final Call to Action */}
       <section className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-primary opacity-90 z-0"></div>
-        <img src="/assets/hero-2.png" className="absolute inset-0 w-full h-full object-cover mix-blend-multiply z-0" alt="CTA BG" />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 text-center text-white" data-aos="fade-up">
-          <h2 className="text-4xl md:text-6xl font-luxury mb-8">Plan Your Dream Event With Us Today</h2>
-          <p className="text-xl mb-12 opacity-90 font-light tracking-wide max-w-2xl mx-auto">
-            Our expert event planners and hospitality team are ready to assist you in creating memorable celebrations.
+        <div className="absolute inset-0 bg-accent z-0"></div>
+        {/* Subtle patterned overlay */}
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(#c5a059 1px, transparent 1px)', backgroundSize: '40px 40px' }}></div>
+        
+        <div className="relative z-10 max-w-7xl mx-auto px-6 text-center text-white" data-aos="fade-up">
+          <h2 className="text-4xl md:text-6xl font-serif mb-8 leading-tight">
+            Plan Your Event With Us <span className="text-primary italic">Today</span>
+          </h2>
+          <p className="text-lg mb-12 opacity-80 font-light tracking-wide max-w-2xl mx-auto">
+            Our expert planners and elite hospitality team are standing by to transform your vision into an unforgettable masterpiece.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <Link to="/contact" className="px-10 py-5 bg-accent text-white font-bold uppercase tracking-[0.2em] hover:bg-white hover:text-accent transition-all text-sm">
+            <Link to="/contact" className="px-12 py-5 bg-primary text-white font-bold uppercase tracking-[0.2em] hover:bg-white hover:text-accent transition-all text-sm shadow-xl">
               Enquire Now
             </Link>
-            <a href="tel:+919876543210" className="px-10 py-5 bg-white text-accent font-bold uppercase tracking-[0.2em] hover:bg-accent hover:text-white transition-all text-sm">
+            <a href="tel:+919876543210" className="px-12 py-5 bg-transparent border border-white text-white font-bold uppercase tracking-[0.2em] hover:bg-white hover:text-accent transition-all text-sm">
               Call Us Now
             </a>
           </div>

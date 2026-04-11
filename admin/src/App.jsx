@@ -4,7 +4,6 @@ import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import RoomsManagement from './pages/RoomsManagement';
 import EnquiriesManagement from './pages/EnquiriesManagement';
-import EventsManagement from './pages/EventsManagement';
 import GalleryManagement from './pages/GalleryManagement';
 import BlogManagement from './pages/BlogManagement';
 
@@ -24,7 +23,6 @@ function App() {
       }>
         <Route index element={<Dashboard />} />
         <Route path="rooms" element={<RoomsManagement />} />
-        <Route path="events" element={<EventsManagement />} />
         <Route path="gallery" element={<GalleryManagement />} />
         <Route path="blogs" element={<BlogManagement />} />
         <Route path="enquiries" element={<EnquiriesManagement />} />

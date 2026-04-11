@@ -102,10 +102,10 @@ const EnquiryForm = () => {
             name="eventType" value={formData.eventType} onChange={handleChange}
             className="w-full border-b-2 border-gray-100 focus:border-primary outline-none py-3 px-1 transition-all bg-transparent"
           >
-            <option value="Wedding">Wedding</option>
-            <option value="Corporate Meeting">Corporate Meeting</option>
-            <option value="Celebration">Social Celebration</option>
-            <option value="Catering">Catering Services</option>
+            <option value="Grand Wedding">Grand Wedding</option>
+            <option value="Meeting & Event">Meeting & Event</option>
+            <option value="Grand Celebration">Grand Celebration</option>
+            <option value="Premium Catering">Premium Catering</option>
             <option value="Other">Other</option>
           </select>
         </div>

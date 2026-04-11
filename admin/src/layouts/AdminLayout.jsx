@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   LayoutDashboard, 
   Bed, 
-  CalendarDays, 
   Image as ImageIcon, 
   FileText, 
   MessageSquare, 
@@ -22,7 +21,6 @@ const AdminLayout = () => {
   const menuItems = [
     { name: 'Dashboard', path: '/', icon: <LayoutDashboard size={22} /> },
     { name: 'Rooms', path: '/rooms', icon: <Bed size={22} /> },
-    { name: 'Events', path: '/events', icon: <CalendarDays size={22} /> },
     { name: 'Gallery', path: '/gallery', icon: <ImageIcon size={22} /> },
     { name: 'Blogs', path: '/blogs', icon: <FileText size={22} /> },
     { name: 'Enquiries', path: '/enquiries', icon: <MessageSquare size={22} /> },
