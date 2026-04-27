@@ -1,0 +1,149 @@
+/* Hero Swiper Navigation Styling */
+.hero-swiper .swiper-button-next,
+.hero-swiper .swiper-button-prev {
+  width: 45px;
+  height: 45px;
+  padding: 10px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111111;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.hero-swiper .swiper-button-next:hover,
+.hero-swiper .swiper-button-prev:hover {
+  background-color: #c5a059;
+  color: white;
+  transform: scale(1.1);
+}
+
+.hero-swiper .swiper-button-next::after,
+.hero-swiper .swiper-button-prev::after {
+  font-size: 20px;
+}
+
+/* Tablet screens */
+@media (max-width: 1024px) {
+  .hero-swiper .swiper-button-next,
+  .hero-swiper .swiper-button-prev {
+    width: 42px;
+    height: 42px;
+    right: 15px;
+    left: auto;
+  }
+
+  .hero-swiper .swiper-button-prev {
+    left: 15px;
+    right: auto;
+  }
+
+  .hero-swiper .swiper-button-next::after,
+  .hero-swiper .swiper-button-prev::after {
+    font-size: 18px;
+  }
+}
+
+/* Mobile screens - medium */
+@media (max-width: 768px) {
+  .hero-swiper .swiper-button-next,
+  .hero-swiper .swiper-button-prev {
+    display: none !important;
+  }
+}
+
+/* Extra small screens - make arrows even smaller */
+@media (max-width: 480px) {
+  .hero-swiper .swiper-button-next,
+  .hero-swiper .swiper-button-prev {
+    width: 34px;
+    height: 34px;
+    padding: 8px;
+    right: 8px;
+    opacity: 0.75;
+  }
+
+  .hero-swiper .swiper-button-prev {
+    left: 8px;
+    right: auto;
+  }
+
+  .hero-swiper .swiper-button-next::after,
+  .hero-swiper .swiper-button-prev::after {
+    font-size: 13px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+  .hero-swiper .swiper-button-next,
+  .hero-swiper .swiper-button-prev {
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+    right: 6px;
+  }
+
+  .hero-swiper .swiper-button-prev {
+    left: 6px;
+  }
+
+  .hero-swiper .swiper-button-next::after,
+  .hero-swiper .swiper-button-prev::after {
+    font-size: 12px;
+  }
+}
+
+/* Pagination styling */
+.hero-swiper .swiper-pagination {
+  bottom: 20px;
+  z-index: 11;
+}
+
+.hero-swiper .swiper-pagination-bullet {
+  background-color: rgba(255, 255, 255, 0.6);
+  width: 8px;
+  height: 8px;
+}
+
+.hero-swiper .swiper-pagination-bullet-active {
+  background-color: #c5a059;
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* Mobile pagination */
+@media (max-width: 768px) {
+  .hero-swiper .swiper-pagination {
+    bottom: 15px;
+  }
+
+  .hero-swiper .swiper-pagination-bullet {
+    width: 6px;
+    height: 6px;
+  }
+
+  .hero-swiper .swiper-pagination-bullet-active {
+    width: 20px;
+  }
+}
+
+/* Extra small pagination */
+@media (max-width: 480px) {
+  .hero-swiper .swiper-pagination {
+    bottom: 12px;
+  }
+
+  .hero-swiper .swiper-pagination-bullet {
+    width: 5px;
+    height: 5px;
+  }
+
+  .hero-swiper .swiper-pagination-bullet-active {
+    width: 16px;
+  }
+}

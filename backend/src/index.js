@@ -7,7 +7,9 @@ const helmet = require('helmet');
 const authRoutes = require('./routes/authRoutes');
 const roomRoutes = require('./routes/roomRoutes');
 const enquiryRoutes = require('./routes/enquiryRoutes');
+const careerRoutes = require('./routes/careerRoutes');
 const cmsRoutes = require('./routes/cmsRoutes');
+const mediaRoutes = require('./routes/mediaRoutes');
 
 const app = express();
 
@@ -20,7 +22,9 @@ app.use(express.json());
 app.use('/api/auth', authRoutes);
 app.use('/api/rooms', roomRoutes);
 app.use('/api/enquiries', enquiryRoutes);
+app.use('/api/careers', careerRoutes);
 app.use('/api/cms', cmsRoutes);
+app.use('/api/media', mediaRoutes);
 
 app.get('/', (req, res) => {
   res.json({ message: 'Welcome to Hotel & Wedding API' });

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Wifi, Tv, Maximize, Users, Wind, Coffee, Phone, MessageSquare, CheckCircle2, ArrowRight, Clock, Utensils, Car, ShieldCheck, Star } from 'lucide-react';
+import Seo from '../components/Seo';
 
 const WhatsAppIcon = () => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
@@ -20,14 +21,14 @@ export const roomsData = [
     occupancy: '2 Adults, 1 Child',
     image: '/assets/room-deluxe.png',
     images: [
-      '/assets/room-deluxe.png',
-      'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&q=80',
+      '/assets/room-deluxe.webp',
+      '/assets/delux-room2.webp',
+      '/assets/suit-room3.webp',
     ],
     description: 'Our Deluxe Rooms are thoughtfully designed for the sophisticated traveller seeking comfort without compromise. Featuring plush bedding, refined furnishings, and premium amenities, these rooms ensure a restful and indulgent stay. The warm, contemporary interiors are complemented by soft lighting that creates the perfect ambience for rest and relaxation.',
     features: ['High-speed Wi-Fi', '42-inch Smart TV', 'Air Conditioning', 'In-room Safe', 'Mini Fridge', 'Luxury Toiletries', 'Daily Housekeeping', 'Wake-up Service'],
     amenities: [
-      { icon: <Users size={18} />, label: '1–2 Persons' },
+      { icon: <Users size={18} />, label: '1-2 Persons' },
       { icon: <Wifi size={18} />, label: 'Free Wi-Fi' },
       { icon: <Maximize size={18} />, label: '350 sq.ft Room' },
       { icon: <Coffee size={18} />, label: 'Complimentary Breakfast' },
@@ -47,16 +48,16 @@ export const roomsData = [
     price: 6500,
     size: '450 sq.ft',
     occupancy: '2 Adults, 2 Children',
-    image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&q=80&w=800',
+    image: '/assets/premium-room.webp',
     images: [
-      'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1631049421450-348ccd7f8949?auto=format&fit=crop&q=80',
+      '/assets/premium-room.webp',
+      '/assets/premium-room3.webp',
+      '/assets/premium-room4.webp',
     ],
     description: 'Step into expansive luxury with our Premium Rooms, crafted for guests who demand the very finest. Generously sized with a panoramic city view, these rooms feature high-end finishes, premium bedding, and a dedicated workspace — ideal for both the discerning leisure traveller and the business executive seeking a sophisticated retreat.',
     features: ['Panoramic City View', 'King-size Bed', 'Premium Mini Bar', 'High-speed Wi-Fi', 'Smart TV 55-inch', 'Air Conditioning', 'Luxe Bathroom with Bathtub', 'Concierge Service'],
     amenities: [
-      { icon: <Users size={18} />, label: '1–4 Persons' },
+      { icon: <Users size={18} />, label: '1-4 Persons' },
       { icon: <Wifi size={18} />, label: 'High-Speed Wi-Fi' },
       { icon: <Maximize size={18} />, label: '450 sq.ft Room' },
       { icon: <Coffee size={18} />, label: 'Complimentary Breakfast' },
@@ -76,11 +77,11 @@ export const roomsData = [
     price: 10500,
     size: '650 sq.ft',
     occupancy: '2 Adults, 2 Children',
-    image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80&w=800',
+    image: '/assets/suit-room.webp',
     images: [
-      'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&q=80',
+      '/assets/suit-room.webp',
+      '/assets/suit-room2.webp',
+      '/assets/suit-room3.webp',
     ],
     description: 'Our crown jewel. The Royal Suite is a masterpiece of refined opulence — an expansive private sanctuary featuring a separate living area, a king-size canopy bed, a private dining nook, and a marble bathroom with a soaking tub and rain shower. This is the Hotel Green experience at its absolute finest, tailored for those who never settle for the ordinary.',
     features: ['Separate Living Room', 'King-size Canopy Bed', 'Private Dining Area', 'Marble Bathroom with Tub', 'High-speed Wi-Fi', '65-inch Smart TV', 'Premium Mini Bar & Pantry', 'Dedicated Butler Service'],
@@ -113,6 +114,13 @@ const facilities = [
 const Rooms = () => {
   return (
     <div className="bg-secondary min-h-screen">
+      <Seo
+        title="Rooms & Suites | Hotel Green"
+        description="Explore Deluxe, Premium, and Suite rooms at Hotel Green with modern amenities, luxury interiors, and personalized hospitality."
+        path="/rooms"
+        image="/assets/room-deluxe.png"
+        keywords="hotel rooms, suite room, deluxe room, premium room, hotel green rooms"
+      />
       {/* Header */}
       <section className="bg-accent pt-32 pb-20 text-white text-center relative overflow-hidden">
         <div

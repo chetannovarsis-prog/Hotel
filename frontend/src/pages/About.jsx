@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { CheckCircle2, ArrowRight, Utensils, Building2, TreePalm, Users } from 'lucide-react';
+import Seo from '../components/Seo';
 
 const services = [
   {
@@ -35,6 +36,12 @@ const milestones = [
 const About = () => {
   return (
     <div className="bg-secondary min-h-screen">
+      <Seo
+        title="About Hotel Green | Luxury Hospitality Since 1998"
+        description="Learn about Hotel Green's journey, hospitality values, luxury stays, banquet events, and catering excellence since 1998."
+        path="/about"
+        keywords="about hotel green, luxury hospitality, hotel story"
+      />
 
       {/* Hero */}
       <section className="bg-accent pt-32 pb-28 text-white relative overflow-hidden">
@@ -79,7 +86,7 @@ const About = () => {
 
           <div className="lg:w-1/2 relative" data-aos="fade-left">
             <img
-              src="/assets/restaurant.png"
+              src="/assets/restaurant.webp"
               alt="Hotel Green Interior"
               className="w-full h-[500px] object-cover rounded-sm shadow-2xl"
             />

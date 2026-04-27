@@ -4,6 +4,7 @@ import {
   Utensils, Clock, ChefHat, CheckCircle2, ArrowRight,
   Phone, MapPin, Star, Info
 } from 'lucide-react';
+import Seo from '../components/Seo';
 
 const WhatsAppIcon = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
@@ -23,12 +24,19 @@ const menuHighlights = [
 const Dining = () => {
   return (
     <div className="bg-secondary min-h-screen">
+      <Seo
+        title="Dining & Catering | Hotel Green"
+        description="Discover Swad Mahal restaurant, indoor banquet catering, and premium outdoor catering services by Hotel Green."
+        path="/dining"
+        image="/assets/restaurant.webp"
+        keywords="restaurant, swad mahal, catering, banquet catering, outdoor catering"
+      />
 
       {/* Hero Section */}
       <section className="relative h-[85vh] flex items-center justify-center text-white overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="/assets/restaurant.png"
+            src="/assets/restaurant.webp"
             alt="Swad Mahal Restaurant"
             className="w-full h-full object-cover"
           />
@@ -76,7 +84,7 @@ const Dining = () => {
                   <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary shrink-0"><Clock size={22} /></div>
                   <div>
                     <h5 className="font-bold text-accent text-xs uppercase tracking-widest mb-1">Open Daily</h5>
-                    <p className="text-gray-500 text-sm">7:00 AM – 11:30 PM</p>
+                    <p className="text-gray-500 text-sm">7:00 AM - 11:30 PM</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -109,9 +117,9 @@ const Dining = () => {
 
             <div className="lg:w-1/2 relative" data-aos="fade-left">
               <div className="grid grid-cols-2 gap-4">
-                <img src="/assets/restaurant.png" alt="Swad Mahal Interior" className="col-span-2 w-full h-72 object-cover rounded-sm shadow-xl" />
-                <img src="/assets/food-spread.png" alt="Indian Food" className="h-52 w-full object-cover rounded-sm shadow-lg" />
-                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80" alt="Desserts" className="h-52 w-full object-cover rounded-sm shadow-lg" />
+                <img src="/assets/restaurant.webp" alt="Swad Mahal Interior" className="col-span-2 w-full h-72 object-cover rounded-sm shadow-xl" />
+                <img src="/assets/food-spread.webp" alt="Indian Food" className="h-52 w-full object-cover rounded-sm shadow-lg" />
+                <img src="/assets/dinner.webp" alt="Desserts" className="h-52 w-full object-cover rounded-sm shadow-lg" />
               </div>
               {/* Floating badge */}
               <div className="absolute -bottom-6 -left-6 bg-primary text-white p-6 shadow-2xl">
@@ -184,7 +192,7 @@ const Dining = () => {
 
             <div className="lg:w-1/2 relative" data-aos="fade-right">
               <img
-                src="/assets/banquet-catering.png"
+                src="/assets/banquet-catering.webp"
                 alt="Banquet Catering Setup"
                 className="w-full h-[560px] object-cover rounded-sm shadow-2xl"
               />
@@ -242,7 +250,7 @@ const Dining = () => {
 
             <div className="lg:w-1/2 relative" data-aos="fade-left">
               <img
-                src="/assets/outdoor-catering.png"
+                src="/assets/outdoor-catering.webp"
                 alt="Outdoor Catering Setup"
                 className="w-full h-[560px] object-cover rounded-sm shadow-2xl"
               />

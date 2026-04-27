@@ -38,6 +38,7 @@ model Room {
   type        String // Deluxe, Premium, Suite
   description String
   images      String[] // Array of image URLs from Cloudinary
+  videos      String[] // Array of video URLs from Cloudinary
   features    String[] // AC, WiFi, TV, etc.
   size        String
   occupancy   String
@@ -48,7 +49,8 @@ model Room {
 
 model GalleryItem {
   id        String   @id @default(uuid())
-  url       String
+  url       String   // URL for image or video
+  type      String   @default("image") // "image" or "video"
   category  String // Rooms, Food, Banquets, etc.
   label     String? // For external venue attribution
   createdAt DateTime @default(now())
@@ -58,7 +60,7 @@ model Blog {
   id          String   @id @default(uuid())
   title       String
   content     String
-  image       String
+  image       String   // Featured image
   seoTitle    String?
   seoDesc     String?
   author      String
@@ -76,6 +78,29 @@ model Enquiry {
   status                     EnquiryStatus @default(PENDING)
   outdoorDisclaimerAccepted  Boolean      @default(false)
   createdAt                  DateTime      @default(now())
+}
+
+model Career {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  phone     String
+  position  String
+  message   String?
+  status    String   @default("PENDING")
+  createdAt DateTime @default(now())
+}
+
+model Event {
+  id          String   @id @default(uuid())
+  type        EventType
+  title       String
+  description String?
+  images      String[] // Array of image URLs
+  venues      String[] // Array of venue names
+  capacity    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
 
 model Testimonial {

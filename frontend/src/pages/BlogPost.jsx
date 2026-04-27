@@ -3,6 +3,8 @@ import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
 import { Calendar, User, ArrowLeft, Tag, Share2, Phone } from 'lucide-react';
 import { fallbackPosts } from './Blog';
+import Seo from '../components/Seo';
+import { buildCanonical, toAbsoluteUrl } from '../seo';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -45,16 +47,45 @@ const BlogPost = () => {
   if (!post) {
     return (
       <div className="pt-32 text-center py-20 bg-secondary min-h-screen">
+        <Seo
+          title="Article Not Found | Hotel Green"
+          description="The requested blog article could not be found. Browse all articles in the Hotel Green journal."
+          path="/blog"
+          noindex={true}
+        />
         <h2 className="text-3xl font-luxury text-accent mb-4">Article Not Found</h2>
         <Link to="/blog" className="btn-luxury">← Back to Journal</Link>
       </div>
     );
   }
 
-  // SEO: update document title dynamically
-  document.title = `${post.seoTitle || post.title} | Hotel Green`;
-  const metaDesc = document.querySelector('meta[name="description"]');
-  if (metaDesc) metaDesc.setAttribute('content', post.seoDesc || post.content.substring(0, 155));
+  const cleanText = (text = '') => text.replace(/<[^>]*>?/gm, '').trim();
+  const postDescription = post.seoDesc || cleanText(post.content).slice(0, 155);
+  const postSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.seoTitle || post.title,
+    description: postDescription,
+    image: [toAbsoluteUrl(post.image)],
+    datePublished: post.createdAt,
+    dateModified: post.updatedAt || post.createdAt,
+    author: {
+      '@type': 'Person',
+      name: post.author || 'Hotel Green Team',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Hotel Green',
+      logo: {
+        '@type': 'ImageObject',
+        url: toAbsoluteUrl('/favicon.svg'),
+      },
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': buildCanonical(`/blog/${post.id}`),
+    },
+  };
 
   const formattedDate = new Date(post.createdAt).toLocaleDateString('en-IN', {
     day: 'numeric', month: 'long', year: 'numeric'
@@ -62,6 +93,15 @@ const BlogPost = () => {
 
   return (
     <div className="bg-secondary min-h-screen">
+      <Seo
+        title={`${post.seoTitle || post.title} | Hotel Green`}
+        description={postDescription}
+        path={`/blog/${post.id}`}
+        image={post.image}
+        type="article"
+        keywords="hotel blog article, hotel green journal, hospitality insights"
+        structuredData={postSchema}
+      />
 
       {/* Hero Image */}
       <div className="relative w-full h-[60vh] overflow-hidden">

@@ -1,4 +1,5 @@
 const prisma = require('../config/db');
+const { sendEnquiryEmail } = require('../services/emailService');
 
 // --- EVENT CONTROLLER ---
 const getEvents = async (req, res) => {
@@ -54,6 +55,23 @@ const createEnquiry = async (req, res) => {
         outdoorDisclaimerAccepted: outdoorDisclaimerAccepted || false
       }
     });
+
+    // Send email to user and admin
+    if (email) {
+      try {
+        await sendEnquiryEmail({
+          name,
+          email,
+          phone,
+          eventType,
+          message,
+        });
+      } catch (emailError) {
+        console.error('Email send error:', emailError);
+        // Don't fail the API call if email fails
+      }
+    }
+
     res.status(201).json(enquiry);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -87,11 +105,21 @@ const updateEnquiryStatus = async (req, res) => {
   }
 };
 
+const deleteEnquiry = async (req, res) => {
+  try {
+    await prisma.enquiry.delete({ where: { id: req.params.id } });
+    res.json({ message: 'Enquiry deleted' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
 module.exports = {
   getEvents,
   createEvent,
   deleteEvent,
   createEnquiry,
   getEnquiries,
-  updateEnquiryStatus
+  updateEnquiryStatus,
+  deleteEnquiry
 };

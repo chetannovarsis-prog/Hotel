@@ -1,6 +1,71 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import axios from 'axios';
 import { Send, CheckCircle } from 'lucide-react';
+
+const DUPLICATE_BLOCK_WINDOW_MS = 15000;
+
+const sanitizeForm = (formData) => ({
+  ...formData,
+  name: formData.name.trim(),
+  phone: formData.phone.replace(/\s+/g, ''),
+  email: formData.email.trim(),
+  message: formData.message.trim(),
+});
+
+const validateEnquiryForm = (formData) => {
+  const data = sanitizeForm(formData);
+  const phoneDigits = data.phone.replace(/\D/g, '');
+
+  if (!data.name || data.name.length < 2) {
+    return { valid: false, message: 'Please enter a valid full name.' };
+  }
+  if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+    return { valid: false, message: 'Please enter a valid phone number.' };
+  }
+  if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+    return { valid: false, message: 'Please enter a valid email address.' };
+  }
+  if (!data.eventType) {
+    return { valid: false, message: 'Please select an event type.' };
+  }
+  if (!data.message || data.message.length < 3) {
+    return { valid: false, message: 'Please enter your message.' };
+  }
+  if (!data.outdoorDisclaimerAccepted) {
+    return { valid: false, message: 'Please accept the outdoor venue disclaimer to proceed.' };
+  }
+
+  return { valid: true, data };
+};
+
+const isLikelyDuplicateSubmission = (payload) => {
+  const key = '__last_enquiry_submission__';
+
+  try {
+    const now = Date.now();
+    const previousRaw = sessionStorage.getItem(key);
+    const fingerprint = JSON.stringify({
+      name: payload.name.toLowerCase(),
+      phone: payload.phone.replace(/\D/g, ''),
+      email: payload.email.toLowerCase(),
+      eventType: payload.eventType,
+      message: payload.message,
+    });
+
+    if (previousRaw) {
+      const previous = JSON.parse(previousRaw);
+      if (previous.fingerprint === fingerprint && now - previous.timestamp < DUPLICATE_BLOCK_WINDOW_MS) {
+        return true;
+      }
+    }
+
+    sessionStorage.setItem(key, JSON.stringify({ fingerprint, timestamp: now }));
+  } catch {
+    return false;
+  }
+
+  return false;
+};
 
 const EnquiryForm = () => {
   const [formData, setFormData] = useState({
@@ -13,6 +78,7 @@ const EnquiryForm = () => {
   });
 
   const [status, setStatus] = useState({ loading: false, success: false, error: null });
+  const submitLockRef = useRef(false);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -24,14 +90,30 @@ const EnquiryForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.outdoorDisclaimerAccepted) {
-      alert("Please accept the outdoor venue disclaimer to proceed.");
+
+    if (submitLockRef.current) {
       return;
     }
 
+    const validation = validateEnquiryForm(formData);
+    if (!validation.valid) {
+      setStatus({ loading: false, success: false, error: validation.message });
+      return;
+    }
+
+    if (isLikelyDuplicateSubmission(validation.data)) {
+      setStatus({
+        loading: false,
+        success: false,
+        error: 'Duplicate submission detected. Please wait a few seconds before trying again.',
+      });
+      return;
+    }
+
+    submitLockRef.current = true;
     setStatus({ loading: true, success: false, error: null });
     try {
-      await axios.post('http://localhost:5000/api/enquiries', formData);
+      await axios.post('http://localhost:5000/api/enquiries', validation.data);
       setStatus({ loading: false, success: true, error: null });
       setFormData({
         name: '',
@@ -43,6 +125,8 @@ const EnquiryForm = () => {
       });
     } catch (error) {
       setStatus({ loading: false, success: false, error: error.response?.data?.message || "Something went wrong" });
+    } finally {
+      submitLockRef.current = false;
     }
   };
 

@@ -1,3 +1,5 @@
+import Seo from '../components/Seo';
+
 // --- CAREER PAGE ---
 const Career = () => {
   const jobs = [
@@ -9,6 +11,12 @@ const Career = () => {
 
   return (
     <div className="pt-24 min-h-screen bg-white">
+      <Seo
+        title="Career Opportunities | Hotel Green"
+        description="Discover current job openings at Hotel Green and apply to join our luxury hospitality and events team."
+        path="/career"
+        keywords="career opportunities, hotel jobs, hotel green"
+      />
       <section className="bg-accent py-20 text-white text-center px-4">
         <h1 className="text-5xl font-luxury mb-4" data-aos="fade-down">Join Our Team</h1>
         <p className="text-primary tracking-[0.3em] uppercase text-sm" data-aos="fade-up">Grow Your Career with Hotel Green</p>

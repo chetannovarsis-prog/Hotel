@@ -1,5 +1,5 @@
 const express = require('express');
-const { createEnquiry, getEnquiries, updateEnquiryStatus } = require('../controllers/eventEnquiryController');
+const { createEnquiry, getEnquiries, updateEnquiryStatus, deleteEnquiry } = require('../controllers/eventEnquiryController');
 const { protect, admin } = require('../middlewares/authMiddleware');
 
 const router = express.Router();
@@ -10,5 +10,7 @@ router.route('/')
 
 router.route('/:id')
   .patch(protect, admin, updateEnquiryStatus);
+router.route('/:id')
+  .delete(protect, admin, deleteEnquiry);
 
 module.exports = router;

@@ -3,6 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { roomsData } from './Rooms';
 import { Wifi, Tv, Maximize, Users, Wind, Coffee, Phone, CheckCircle2, ArrowLeft, ArrowRight, Star, ChevronLeft, ChevronRight } from 'lucide-react';
+import Seo from '../components/Seo';
 
 const WhatsAppIcon = () => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
@@ -23,14 +24,46 @@ const RoomDetail = () => {
   if (!room) {
     return (
       <div className="pt-32 text-center py-20">
+        <Seo
+          title="Room Not Found | Hotel Green"
+          description="The room you are looking for could not be found. Explore all available rooms at Hotel Green."
+          path="/rooms"
+          noindex={true}
+        />
         <h2 className="text-3xl font-luxury text-accent mb-4">Room Not Found</h2>
         <Link to="/rooms" className="btn-luxury">← Back to Rooms</Link>
       </div>
     );
   }
 
+  const roomSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'HotelRoom',
+    name: room.name,
+    description: room.description,
+    occupancy: {
+      '@type': 'QuantitativeValue',
+      name: room.occupancy,
+    },
+    floorSize: {
+      '@type': 'QuantitativeValue',
+      value: room.size,
+    },
+    bed: room.features?.[0] || 'Premium Bed',
+    image: room.images,
+  };
+
   return (
     <div className="bg-secondary min-h-screen">
+      <Seo
+        title={`${room.name} | Hotel Green`}
+        description={room.description.slice(0, 155)}
+        path={`/rooms/${room.id}`}
+        image={room.image}
+        type="product"
+        keywords={`${room.name}, hotel room, hotel green rooms, luxury stay`}
+        structuredData={roomSchema}
+      />
       {/* Header */}
       <section className="bg-accent pt-32 pb-16 text-white relative overflow-hidden">
         <div

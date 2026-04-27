@@ -14,9 +14,9 @@ const getGallery = async (req, res) => {
 
 const createGalleryItem = async (req, res) => {
   try {
-    const { url, category, label } = req.body;
+    const { url, category, label, type } = req.body;
     const item = await prisma.galleryItem.create({
-      data: { url, category, label }
+      data: { url, category, label, type: type || 'image' }
     });
     res.status(201).json(item);
   } catch (error) {

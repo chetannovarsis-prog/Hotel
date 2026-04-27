@@ -88,7 +88,7 @@ const Footer = () => {
         </div>
         {/* Outdoor Venue Disclaimer */}
         <div className="border-t border-gray-800 pt-8 mt-4 mb-6">
-          <div className="flex items-start gap-3 bg-white/[0.03] border border-white/5 p-5 rounded-sm">
+          <div className="flex items-start gap-3 bg-white/[0.03] border border-primary/50 p-5 rounded-sm">
             <svg className="w-4 h-4 text-primary shrink-0 mt-0.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             <p className="text-xs text-gray-500 leading-relaxed">
               <strong className="text-gray-400">Disclaimer:</strong> Some outdoor venues (including Lotus Garden and Royal Garden) are independently owned and managed. <strong className="text-gray-400">Hotel Green provides catering, decoration, and coordination services</strong> for these venues. Venue booking and billing are handled directly by the respective venue owners.
@@ -98,8 +98,8 @@ const Footer = () => {
         <div className=" flex flex-col pt-8 md:flex-row justify-between items-center space-y-4 md:space-y-0 text-xs text-gray-500">
           <p>© 2026 Hotel Green. All rights reserved.</p>
           <div className="flex space-x-6">
-            <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-primary transition-colors">Terms of Service</a>
+            <Link to="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link>
+            <Link to="/terms-and-conditions" className="hover:text-primary transition-colors">Terms & Conditions</Link>
           </div>
           <p className=" text-gray-500 text-[0.9rem] mt-1">Crafted with ❤️ by <a href="https://www.novarsistech.com" target="_blank" rel="noopener noreferrer" className="hover:text-white text-primary font-bold transition-colors animate-pulse">Novarsis Technologies</a></p>
         </div>

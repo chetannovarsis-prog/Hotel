@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import { 
   Users, 
   MapPin, 
@@ -12,9 +13,11 @@ import {
   Presentation,
   PartyPopper
 } from 'lucide-react';
+import Seo from '../components/Seo';
 
 const Events = () => {
   const [activeTab, setActiveTab] = useState('weddings');
+  const navigate = useNavigate();
 
   const categories = {
     weddings: {
@@ -41,24 +44,24 @@ const Events = () => {
     indoor: [
       { 
         name: 'Sky Mahal Banquet', 
-        capacity: '100–300 Guests', 
+        capacity: '100-300 Guests', 
         tag: 'Indoor Premium',
         desc: 'A luminous space with grand chandeliers and panoramic views, perfect for intimate gala nights.',
-        image: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80'
+        image: '/assets/sky-mahal.webp'
       },
       { 
         name: 'Rani Mahal Banquet', 
-        capacity: '300–500 Guests', 
+        capacity: '300-500 Guests', 
         tag: 'Regal Indoor',
         desc: 'Traditional elegance meets modern luxury. An expansive space designed for grand marital ceremonies.',
-        image: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80'
+        image: '/assets/rani-mahal.webp'
       },
       { 
         name: 'Raj Sabha Hall', 
         capacity: 'Corporate Setup', 
         tag: 'Conference & Meetings',
         desc: 'Designed for focus and impact, offering state-of-the-art technical facilitates for elite gatherings.',
-        image: 'https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&q=80'
+        image: '/assets/raj-shabha.webp'
       }
     ],
     outdoor: [
@@ -67,44 +70,49 @@ const Events = () => {
         capacity: 'Hotel Premises', 
         tag: 'Lush Outdoor',
         desc: 'A manicured lawn within the hotel grounds, ideal for starlit haldi or cocktail evenings.',
-        image: 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&q=80'
+        image: '/assets/amrit-vatika.webp'
       },
       { 
         name: 'Rani Mahal (Indoor + Outdoor)', 
-        capacity: '300–600 Guests', 
+        capacity: '300-600 Guests', 
         tag: 'Fluid Experience',
         desc: 'Seamless transition between the regal indoor hall and our fresh outdoor gardens.',
-        image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80'
+        image: '/assets/home.webp'
       },
       { 
         name: 'Lotus Garden', 
         capacity: '1000+ Guests', 
         tag: 'Partner Venue',
         desc: 'Spacious partner lawn venue for grand-scale outdoor weddings and mega events.',
-        image: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8aG90ZWx8ZW58MHx8MHx8fDA%3D'
+        image: '/assets/lotus-garden.webp'
       },
       { 
         name: 'Royal Garden', 
         capacity: '1000+ Guests', 
         tag: 'Partner Venue',
         desc: 'Vast starlit setups with premium tenting facilities for the most prestigious gatherings.',
-        image: 'https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&q=80'
+        image: '/assets/royal-garden.webp'
       }
     ]
   };
 
   const scrollToEnquiry = () => {
-    const section = document.getElementById('enquire');
-    if (section) section.scrollIntoView({ behavior: 'smooth' });
+    navigate('/contact#enquire');
   };
 
   return (
     <div className="bg-secondary min-h-screen">
+      <Seo
+        title="Banquets & Events | Hotel Green"
+        description="Host unforgettable weddings, corporate meetings, and grand celebrations at Hotel Green's indoor banquets and partner outdoor venues."
+        path="/events"
+        keywords="wedding venue, banquet hall, corporate event venue, hotel green events"
+      />
       {/* Hero Section */}
       <section className="relative h-[80vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img 
-            src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80" 
+            src="/assets/sky-mahal.webp " 
             className="w-full h-full object-cover"
             alt="Event Hero"
           />

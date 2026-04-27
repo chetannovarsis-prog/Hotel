@@ -6,6 +6,7 @@ import RoomsManagement from './pages/RoomsManagement';
 import EnquiriesManagement from './pages/EnquiriesManagement';
 import GalleryManagement from './pages/GalleryManagement';
 import BlogManagement from './pages/BlogManagement';
+import CareerManagement from './pages/CareerManagement';
 
 const PrivateRoute = ({ children }) => {
   const token = localStorage.getItem('hotel_admin_token');
@@ -22,10 +23,11 @@ function App() {
         </PrivateRoute>
       }>
         <Route index element={<Dashboard />} />
-        <Route path="rooms" element={<RoomsManagement />} />
+        {/* <Route path="rooms" element={<RoomsManagement />} /> */}
         <Route path="gallery" element={<GalleryManagement />} />
         <Route path="blogs" element={<BlogManagement />} />
         <Route path="enquiries" element={<EnquiriesManagement />} />
+        <Route path="careers" element={<CareerManagement />} />
       </Route>
     </Routes>
   );

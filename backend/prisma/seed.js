@@ -13,14 +13,14 @@ const prisma = new PrismaClient({ adapter });
 
 async function main() {
   const salt = await bcrypt.genSalt(10);
-  const hashedPassword = await bcrypt.hash('admin123', salt);
+  const hashedPassword = await bcrypt.hash('Admin@1234', salt);
 
   const superAdmin = await prisma.user.upsert({
-    where: { email: 'admin@hotel.com' },
-    update: {},
+    where: { email: 'admin@hotelgreen.com' },
+    update: { password: hashedPassword },
     create: {
-      email: 'admin@hotel.com',
-      name: 'Super Admin',
+      email: 'admin@hotelgreen.com',
+      name: 'Admin',
       password: hashedPassword,
       role: 'SUPER_ADMIN',
     },

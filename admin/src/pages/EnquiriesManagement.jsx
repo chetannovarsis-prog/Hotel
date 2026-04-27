@@ -19,6 +19,7 @@ const EnquiriesManagement = () => {
   const [enquiries, setEnquiries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
+  const [statusFilter, setStatusFilter] = useState('ALL');
   const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
   const fetchEnquiries = async () => {
@@ -62,11 +63,33 @@ const EnquiriesManagement = () => {
     }
   };
 
-  const filteredEnquiries = enquiries.filter(enq => 
-    enq.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    enq.phone.includes(searchTerm) ||
-    enq.eventType.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const handleDeleteEnquiry = async (id) => {
+    const confirmed = window.confirm('Are you sure you want to delete this enquiry?');
+    if (!confirmed) {
+      return;
+    }
+
+    try {
+      const token = localStorage.getItem('hotel_admin_token');
+      await axios.delete(`${API_BASE_URL}/api/enquiries/${id}`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      toast.success('Enquiry deleted');
+      fetchEnquiries();
+    } catch (error) {
+      toast.error('Delete failed');
+    }
+  };
+
+  const filteredEnquiries = enquiries.filter((enq) => {
+    const matchesSearch =
+      enq.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      enq.phone.includes(searchTerm) ||
+      enq.eventType.toLowerCase().includes(searchTerm.toLowerCase());
+
+    const matchesStatus = statusFilter === 'ALL' || enq.status === statusFilter;
+    return matchesSearch && matchesStatus;
+  });
 
   return (
     <div className="space-y-10 pb-10">
@@ -87,9 +110,38 @@ const EnquiriesManagement = () => {
               className="w-full pl-14 pr-6 py-4 bg-gray-50 border-transparent focus:bg-white focus:border-luxury-gold/20 rounded-2xl text-sm outline-none transition-all duration-300"
             />
           </div>
-          <button className="p-4 bg-gray-50 border-transparent rounded-2xl hover:bg-white hover:border-luxury-gold/20 transition-all text-gray-400">
-            <Filter size={20} />
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setStatusFilter('ALL')}
+              className={`px-4 py-2 text-[10px] font-bold uppercase tracking-widest rounded-xl border transition-all ${
+                statusFilter === 'ALL'
+                  ? 'bg-luxury-gold text-white border-luxury-gold'
+                  : 'bg-gray-50 text-gray-500 border-transparent hover:bg-white hover:border-luxury-gold/20'
+              }`}
+            >
+              All
+            </button>
+            <button
+              onClick={() => setStatusFilter('PENDING')}
+              className={`px-4 py-2 text-[10px] font-bold uppercase tracking-widest rounded-xl border transition-all ${
+                statusFilter === 'PENDING'
+                  ? 'bg-luxury-gold text-white border-luxury-gold'
+                  : 'bg-gray-50 text-gray-500 border-transparent hover:bg-white hover:border-luxury-gold/20'
+              }`}
+            >
+              Pending
+            </button>
+            <button
+              onClick={() => setStatusFilter('CONTACTED')}
+              className={`px-4 py-2 text-[10px] font-bold uppercase tracking-widest rounded-xl border transition-all ${
+                statusFilter === 'CONTACTED'
+                  ? 'bg-emerald-500 text-white border-emerald-500'
+                  : 'bg-gray-50 text-gray-500 border-transparent hover:bg-white hover:border-luxury-gold/20'
+              }`}
+            >
+              Contacted
+            </button>
+          </div>
         </div>
       </div>
 
@@ -179,7 +231,11 @@ const EnquiriesManagement = () => {
                        >
                          <ExternalLink size={18} />
                        </a>
-                       <button className="w-10 h-10 flex items-center justify-center bg-rose-50 text-rose-400 rounded-xl hover:bg-rose-500 hover:text-white transition-all shadow-sm border border-rose-100">
+                       <button
+                        onClick={() => handleDeleteEnquiry(enq.id)}
+                        className="w-10 h-10 flex items-center justify-center bg-rose-50 text-rose-400 rounded-xl hover:bg-rose-500 hover:text-white transition-all shadow-sm border border-rose-100"
+                        title="Delete enquiry"
+                       >
                          <Trash2 size={18} />
                        </button>
                     </div>

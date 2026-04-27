@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, User, ArrowRight, BookOpen } from 'lucide-react';
+import Seo from '../components/Seo';
+import { buildCanonical, toAbsoluteUrl } from '../seo';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -53,6 +55,9 @@ const Blog = () => {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const cleanText = (text = '') => text.replace(/<[^>]*>?/gm, '').trim();
+  const truncate = (text = '', max = 155) => (text.length > max ? `${text.slice(0, max - 3)}...` : text);
+
   useEffect(() => {
     const fetchBlogs = async () => {
       try {
@@ -70,11 +75,36 @@ const Blog = () => {
 
   const [featured, ...rest] = posts;
 
+  const blogSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'Hotel Green Journal',
+    url: buildCanonical('/blog'),
+    description: 'News, insights, and stories from Hotel Green on luxury stays, events, dining, and catering.',
+    blogPost: posts.slice(0, 10).map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.seoTitle || post.title,
+      description: truncate(post.seoDesc || cleanText(post.content)),
+      datePublished: post.createdAt,
+      author: {
+        '@type': 'Person',
+        name: post.author || 'Hotel Green Team',
+      },
+      image: toAbsoluteUrl(post.image),
+      url: buildCanonical(`/blog/${post.id}`),
+    })),
+  };
+
   return (
     <div className="bg-secondary min-h-screen">
-
-      {/* SEO Meta (static page-level) */}
-      <title>Blog & Journal | Hotel Green — Luxury Hotel News & Stories</title>
+      <Seo
+        title="Blog & Journal | Hotel Green"
+        description="Read Hotel Green's latest stories on luxury weddings, events, dining, rooms, and hospitality trends."
+        path="/blog"
+        image={featured?.image || '/assets/food-spread.webp'}
+        keywords="hotel blog, wedding trends, event planning, luxury hotel insights"
+        structuredData={blogSchema}
+      />
 
       {/* Hero */}
       <section className="bg-accent pt-32 pb-24 text-white relative overflow-hidden">
@@ -124,7 +154,7 @@ const Blog = () => {
                       {featured.title}
                     </h2>
                     <p className="text-gray-500 text-sm font-light leading-relaxed mb-8 line-clamp-3">
-                      {featured.content.replace(/<[^>]*>?/gm, '').substring(0, 200)}...
+                      {cleanText(featured.content).substring(0, 200)}...
                     </p>
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-6 text-xs text-gray-400">
@@ -175,7 +205,7 @@ const Blog = () => {
                               {post.title}
                             </h2>
                             <p className="text-gray-500 text-sm font-light leading-relaxed mb-6 line-clamp-3 flex-grow">
-                              {post.content.replace(/<[^>]*>?/gm, '').substring(0, 140)}...
+                              {cleanText(post.content).substring(0, 140)}...
                             </p>
 
                             <div className="pt-5 border-t border-gray-100 flex items-center justify-between">
