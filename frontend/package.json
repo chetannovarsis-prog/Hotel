@@ -10,7 +10,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "postbuild": "react-snap"
+    "postbuild": "node scripts/postbuild.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.2",

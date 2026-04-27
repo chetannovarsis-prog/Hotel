@@ -10,5 +10,11 @@ export default defineConfig({
   ],
   build: {
     target: 'es2018',
+    rolldownOptions: {
+      output: {
+        codeSplitting: true,
+      },
+    },
+    chunkSizeWarningLimit: 900,
   },
 })
