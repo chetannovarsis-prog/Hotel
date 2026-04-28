@@ -87,8 +87,15 @@ const Contact = () => {
     outdoorDisclaimerAccepted: false
   });
   const [status, setStatus] = useState({ loading: false, success: false, error: null });
+  const [showDisclaimer, setShowDisclaimer] = useState(false);
   const submitLockRef = useRef(false);
   const isPrerender = typeof navigator !== 'undefined' && /ReactSnap/i.test(navigator.userAgent || '');
+  const mobileDisclaimerStyle = {
+    display: '-webkit-box',
+    WebkitBoxOrient: 'vertical',
+    WebkitLineClamp: 3,
+    overflow: 'hidden',
+  };
 
   useEffect(() => {
     if (location.hash === '#enquire') {
@@ -349,11 +356,23 @@ const Contact = () => {
                     id="disclaimer"
                     className="mt-1 w-4 h-4 accent-primary shrink-0"
                   />
-                  <label htmlFor="disclaimer" className="text-sm text-gray-600 leading-relaxed cursor-pointer flex items-start gap-2">
-                    <span>
+                  <div className="text-sm text-gray-600 leading-relaxed flex-1">
+                    <p className="hidden md:block">
                       I understand that some outdoor venues (e.g., Lotus Garden, Royal Garden) are <strong className="text-accent">independently managed</strong> by partner owners. Hotel Green provides catering, decoration & coordination. Venue booking & billing are handled separately by the venue owners.
-                    </span>
-                  </label>
+                    </p>
+                    <div className="md:hidden">
+                      <p style={showDisclaimer ? undefined : mobileDisclaimerStyle}>
+                        I understand that some outdoor venues (e.g., Lotus Garden, Royal Garden) are <strong className="text-accent">independently managed</strong> by partner owners. Hotel Green provides catering, decoration & coordination. Venue booking & billing are handled separately by the venue owners.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setShowDisclaimer((value) => !value)}
+                        className="mt-2 text-xs font-bold uppercase tracking-[0.25em] text-primary"
+                      >
+                        {showDisclaimer ? 'Show less' : 'Read more'}
+                      </button>
+                    </div>
+                  </div>
                 </div>
 
                 {status.error && <p className="text-red-500 text-sm mb-6">{status.error}</p>}

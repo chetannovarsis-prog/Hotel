@@ -14,11 +14,17 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
 }
 
 body {
   @apply bg-secondary text-accent font-sans;
+  overflow-x: hidden;
+}
+
+#root {
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4, .font-luxury {

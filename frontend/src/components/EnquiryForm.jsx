@@ -78,7 +78,14 @@ const EnquiryForm = () => {
   });
 
   const [status, setStatus] = useState({ loading: false, success: false, error: null });
+  const [showDisclaimer, setShowDisclaimer] = useState(false);
   const submitLockRef = useRef(false);
+  const mobileDisclaimerStyle = {
+    display: '-webkit-box',
+    WebkitBoxOrient: 'vertical',
+    WebkitLineClamp: 3,
+    overflow: 'hidden',
+  };
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -212,9 +219,23 @@ const EnquiryForm = () => {
           id="disclaimer"
           className="mt-1 w-4 h-4 accent-primary"
         />
-        <label htmlFor="disclaimer" className="text-sm text-gray-500 leading-relaxed cursor-pointer">
-          I understand that some outdoor venues are independently managed by partners, and Hotel Green provides premium catering & coordination services for them.
-        </label>
+        <div className="text-sm text-gray-500 leading-relaxed flex-1">
+          <p className="hidden md:block">
+            I understand that some outdoor venues are independently managed by partners, and Hotel Green provides premium catering & coordination services for them.
+          </p>
+          <div className="md:hidden">
+            <p style={showDisclaimer ? undefined : mobileDisclaimerStyle}>
+              I understand that some outdoor venues are independently managed by partners, and Hotel Green provides premium catering & coordination services for them.
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowDisclaimer((value) => !value)}
+              className="mt-2 text-xs font-bold uppercase tracking-[0.25em] text-primary"
+            >
+              {showDisclaimer ? 'Show less' : 'Read more'}
+            </button>
+          </div>
+        </div>
       </div>
 
       {status.error && <p className="text-red-500 text-sm mb-6">{status.error}</p>}
