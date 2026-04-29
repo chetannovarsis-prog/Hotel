@@ -279,6 +279,7 @@ const Home = () => {
             modules={[Autoplay, Pagination, Navigation]}
             spaceBetween={16}
             slidesPerView={1.2}
+            pagination={{ clickable: true }}
             breakpoints={{
               640: { slidesPerView: 2.2 },
               1024: { slidesPerView: 3 },
@@ -290,7 +291,7 @@ const Home = () => {
               prevEl: '.swiper-button-prev-custom',
             }}
             autoplay={{ delay: 3000, disableOnInteraction: false }}
-            className="w-full"
+            className="w-full video-swiper pb-8"
           >
             {galleryVideos.map((vid, i) => (
               <SwiperSlide key={i}>

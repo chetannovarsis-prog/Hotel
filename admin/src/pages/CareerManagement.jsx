@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
 import { toast } from 'react-toastify';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Briefcase, Trash2, X, Loader2, MailOpen, Calendar, Phone, Mail as MailIcon } from 'lucide-react';
+import api from '../lib/api';
 
 const CareerManagement = () => {
   const [applications, setApplications] = useState([]);
@@ -13,11 +13,8 @@ const CareerManagement = () => {
   const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
   const fetchApplications = async () => {
-    const token = localStorage.getItem('hotel_admin_token');
     try {
-      const response = await axios.get(`${API_BASE_URL}/api/careers`, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
+      const response = await api.get('/api/careers');
       setApplications(response.data);
     } catch (error) {
       console.error('Failed to fetch applications');
@@ -31,11 +28,8 @@ const CareerManagement = () => {
 
   const handleDelete = async (id) => {
     if (window.confirm('Delete this application?')) {
-      const token = localStorage.getItem('hotel_admin_token');
       try {
-        await axios.delete(`${API_BASE_URL}/api/careers/${id}`, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        await api.delete(`/api/careers/${id}`);
         toast.success('Application deleted');
         fetchApplications();
       } catch (error) {
@@ -45,11 +39,8 @@ const CareerManagement = () => {
   };
 
   const handleUpdateStatus = async (id, status) => {
-    const token = localStorage.getItem('hotel_admin_token');
     try {
-      await axios.patch(`${API_BASE_URL}/api/careers/${id}`, { status }, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
+      await api.patch(`/api/careers/${id}`, { status });
       toast.success('Status updated');
       fetchApplications();
     } catch (error) {

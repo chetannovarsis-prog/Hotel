@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
 import { toast } from 'react-toastify';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Trash2, Image as ImageIcon, Video, X, Loader2, Filter } from 'lucide-react';
 import LuxurySelect from '../components/LuxurySelect';
+import api from '../lib/api';
+import axios from 'axios';
 
 const GalleryManagement = () => {
   const [items, setItems] = useState([]);
@@ -19,7 +20,7 @@ const GalleryManagement = () => {
 
   const fetchGallery = async () => {
     try {
-      const response = await axios.get(`${API_BASE_URL}/api/cms/gallery`);
+      const response = await api.get('/api/cms/gallery');
       setItems(response.data);
     } catch (error) {
       console.error('Failed to fetch gallery');
@@ -32,7 +33,6 @@ const GalleryManagement = () => {
 
   const handleCreate = async (e) => {
     e.preventDefault();
-    const token = localStorage.getItem('hotel_admin_token');
     try {
       setSubmitting(true);
 
@@ -42,25 +42,22 @@ const GalleryManagement = () => {
           return;
         }
 
-        const presign = await axios.post(
-          `${API_BASE_URL}/api/media/gallery-videos/presign`,
-          { contentType: videoFile.type, sizeBytes: videoFile.size },
-          { headers: { Authorization: `Bearer ${token}` } }
-        );
+        const presign = await api.post('/api/media/gallery-videos/presign', {
+          contentType: videoFile.type,
+          sizeBytes: videoFile.size
+        });
 
         await axios.put(presign.data.uploadUrl, videoFile, {
           headers: { 'Content-Type': videoFile.type }
         });
 
-        await axios.post(
-          `${API_BASE_URL}/api/media/gallery-videos/complete`,
-          { key: presign.data.key, category: formData.category, label: formData.label || null },
-          { headers: { Authorization: `Bearer ${token}` } }
-        );
-      } else {
-        await axios.post(`${API_BASE_URL}/api/cms/gallery`, formData, {
-          headers: { Authorization: `Bearer ${token}` }
+        await api.post('/api/media/gallery-videos/complete', {
+          key: presign.data.key,
+          category: formData.category,
+          label: formData.label || null
         });
+      } else {
+        await api.post('/api/cms/gallery', formData);
       }
 
       toast.success('Asset added successfully');
@@ -77,11 +74,8 @@ const GalleryManagement = () => {
 
   const handleDelete = async (id) => {
     if (window.confirm('Delete this asset?')) {
-      const token = localStorage.getItem('hotel_admin_token');
       try {
-        await axios.delete(`${API_BASE_URL}/api/cms/gallery/${id}`, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        await api.delete(`/api/cms/gallery/${id}`);
         toast.success('Asset removed');
         fetchGallery();
       } catch (error) {

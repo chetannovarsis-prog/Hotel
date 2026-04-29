@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
 import { toast } from 'react-toastify';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -14,6 +13,7 @@ import {
   Loader2,
   Calendar
 } from 'lucide-react';
+import api from '../lib/api';
 
 const EnquiriesManagement = () => {
   const [enquiries, setEnquiries] = useState([]);
@@ -25,20 +25,14 @@ const EnquiriesManagement = () => {
   const fetchEnquiries = async () => {
     try {
       setLoading(true);
-      const token = localStorage.getItem('hotel_admin_token');
       console.log('DEBUG: Fetching enquiries from:', `${API_BASE_URL}/api/enquiries`);
-      console.log('DEBUG: Token presence:', !!token);
-      
-      const response = await axios.get(`${API_BASE_URL}/api/enquiries`, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
+
+      const response = await api.get('/api/enquiries');
       console.log('DEBUG: Fetch Success:', response.data.length, 'records');
       setEnquiries(response.data);
     } catch (error) {
       console.error('DEBUG: Fetch Enquiries Error:', error.response?.status, error.response?.data?.message || error.message);
-      if (error.response?.status === 401) {
-        toast.error('Session expired. Please log out and log in again.');
-      } else {
+      if (error.response?.status !== 401) {
         toast.error('Failed to fetch leads');
       }
     } finally {
@@ -52,10 +46,7 @@ const EnquiriesManagement = () => {
 
   const handleStatusUpdate = async (id, status) => {
     try {
-      const token = localStorage.getItem('hotel_admin_token');
-      await axios.patch(`${API_BASE_URL}/api/enquiries/${id}`, { status }, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
+      await api.patch(`/api/enquiries/${id}`, { status });
       toast.success('Lead status updated');
       fetchEnquiries();
     } catch (error) {
@@ -70,10 +61,7 @@ const EnquiriesManagement = () => {
     }
 
     try {
-      const token = localStorage.getItem('hotel_admin_token');
-      await axios.delete(`${API_BASE_URL}/api/enquiries/${id}`, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
+      await api.delete(`/api/enquiries/${id}`);
       toast.success('Enquiry deleted');
       fetchEnquiries();
     } catch (error) {

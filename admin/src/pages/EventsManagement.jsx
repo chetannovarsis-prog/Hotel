@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
 import { toast } from 'react-toastify';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Trash2, Calendar, MapPin, Tag, X, Loader2, Info, Users } from 'lucide-react';
 import LuxurySelect from '../components/LuxurySelect';
+import api from '../lib/api';
 
 const EventsManagement = () => {
   const [events, setEvents] = useState([]);
@@ -22,7 +22,7 @@ const EventsManagement = () => {
   const fetchEvents = async () => {
     try {
       console.log('DEBUG: Fetching events from:', `${API_BASE_URL}/api/events`);
-      const response = await axios.get(`${API_BASE_URL}/api/events`);
+      const response = await api.get('/api/events');
       console.log('DEBUG: Fetch events success:', response.data.length, 'records');
       setEvents(response.data);
     } catch (error) {
@@ -37,16 +37,13 @@ const EventsManagement = () => {
 
   const handleCreate = async (e) => {
     e.preventDefault();
-    const token = localStorage.getItem('hotel_admin_token');
     try {
       const data = {
         ...formData,
         venues: formData.venues.split(',').map(s => s.trim()),
         images: formData.images.split(',').map(s => s.trim())
       };
-      await axios.post(`${API_BASE_URL}/api/events`, data, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
+      await api.post('/api/events', data);
       toast.success('Grand event type integrated');
       setIsModalOpen(false);
       setFormData({ title: '', type: 'WEDDING', description: '', venues: '', capacity: '', images: '' });
@@ -58,11 +55,8 @@ const EventsManagement = () => {
 
   const handleDelete = async (id) => {
     if (window.confirm('Retire this grand event type?')) {
-      const token = localStorage.getItem('hotel_admin_token');
       try {
-        await axios.delete(`${API_BASE_URL}/api/events/${id}`, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        await api.delete(`/api/events/${id}`);
         toast.success('Event type removed');
         fetchEvents();
       } catch (error) {

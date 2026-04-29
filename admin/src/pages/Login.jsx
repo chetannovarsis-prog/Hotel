@@ -9,6 +9,7 @@ const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberSession, setRememberSession] = useState(true);
   const [loading, setLoading] = useState(false);
   
   const navigate = useNavigate();
@@ -21,7 +22,8 @@ const Login = () => {
     try {
       const response = await axios.post(`${API_BASE_URL}/api/auth/login`, {
         email,
-        password
+        password,
+        rememberSession
       });
       
       localStorage.setItem('hotel_admin_token', response.data.token);
@@ -105,7 +107,12 @@ const Login = () => {
 
             <div className="flex items-center justify-between text-xs font-semibold">
               <label className="flex items-center space-x-3 text-gray-500 cursor-pointer group">
-                <input type="checkbox" className="w-5 h-5 rounded-lg accent-luxury-gold border-gray-200" />
+                <input
+                  type="checkbox"
+                  checked={rememberSession}
+                  onChange={(e) => setRememberSession(e.target.checked)}
+                  className="w-5 h-5 rounded-lg accent-luxury-gold border-gray-200"
+                />
                 <span className="group-hover:text-luxury-black transition-colors">Maintain Session</span>
               </label>
               <button type="button" className="text-luxury-gold hover:text-luxury-black transition-colors uppercase tracking-wider text-[10px] font-bold">Forgot Access?</button>

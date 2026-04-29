@@ -325,9 +325,9 @@ const VenueCard = ({ name, capacity, tag, desc, image }) => (
       <p className="text-sm text-gray-600 font-light leading-relaxed mb-8 flex-grow">
         {desc}
       </p>
-      <div className="flex items-center gap-2 text-primary/60 text-[10px] uppercase font-bold tracking-[2px]">
+      {/* <div className="flex items-center gap-2 text-primary/60 text-[10px] uppercase font-bold tracking-[2px]">
         Explore Layout <ArrowRight size={12} />
-      </div>
+      </div> */}
     </div>
   </motion.div>
 );

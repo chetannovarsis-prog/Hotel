@@ -11,35 +11,35 @@ const openings = [
     role: 'Front Desk Executive',
     dept: 'Hospitality',
     type: 'Full-time',
-    exp: '1â€“3 years',
+    exp: '1-3 years',
     desc: 'Be the first smile our guests see. Handle check-ins, reservations, and guest queries with warmth and precision.'
   },
   {
-    role: 'Senior Chef â€“ Indian Cuisine',
+    role: 'Senior Chef - Indian Cuisine',
     dept: 'Culinary / Swad Mahal',
     type: 'Full-time',
-    exp: '4â€“7 years',
+    exp: '4-7 years',
     desc: 'Lead our Swad Mahal kitchen with authentic regional expertise. Design seasonal menus and manage kitchen operations.'
   },
   {
     role: 'Event Coordinator',
     dept: 'Events & Banquets',
     type: 'Full-time',
-    exp: '2â€“5 years',
-    desc: 'Plan and execute flawless weddings, corporate events, and banquets â€” from first enquiry to final farewell.'
+    exp: '2-5 years',
+    desc: 'Plan and execute flawless weddings, corporate events, and banquets - from first enquiry to final farewell.'
   },
   {
     role: 'Outdoor Catering Supervisor',
     dept: 'Catering',
     type: 'Full-time',
-    exp: '2â€“4 years',
+    exp: '2-4 years',
     desc: 'Manage outdoor catering operations for large-scale events at partner venues (Lotus Garden, Royal Garden and more).'
   },
   {
     role: 'Marketing Executive (Digital)',
     dept: 'Marketing',
     type: 'Full-time',
-    exp: '1â€“3 years',
+    exp: '1-3 years',
     desc: 'Drive Hotel Green\'s digital presence through SEO, social media, and campaign management. Hotel/hospitality background preferred.'
   },
   {
@@ -123,7 +123,7 @@ const Careers = () => {
           <p className="text-primary tracking-[0.4em] uppercase text-xs font-bold mb-4">Join Our Family</p>
           <h1 className="text-5xl md:text-7xl font-luxury mb-6">Careers at<br />Hotel Green</h1>
           <p className="text-gray-300 font-light max-w-2xl text-lg leading-relaxed">
-            We are always looking for passionate, dedicated individuals who believe that hospitality is more than a job â€” it's a calling.
+            We are always looking for passionate, dedicated individuals who believe that hospitality is more than a job - it's a calling.
           </p>
         </div>
       </section>
@@ -137,7 +137,7 @@ const Careers = () => {
               Grow With The Best<br />In Hospitality
             </h2>
             <p className="text-gray-600 font-light leading-relaxed mb-8 text-lg">
-              At Hotel Green, every team member plays a vital role in delivering unforgettable guest experiences. We invest in our people â€” providing training, mentorship, and a culture where excellence is celebrated.
+              At Hotel Green, every team member plays a vital role in delivering unforgettable guest experiences. We invest in our people - providing training, mentorship, and a culture where excellence is celebrated.
             </p>
             <ul className="space-y-4">
               {perks.map((p, i) => (
@@ -221,7 +221,7 @@ const Careers = () => {
       <section className="py-20 bg-white text-center">
         <div className="max-w-3xl mx-auto px-6">
           <h2 className="text-3xl font-luxury text-accent mb-6">Questions About Working With Us?</h2>
-          <p className="text-gray-600 mb-8 font-light">Reach out to our HR team â€” we'd love to start a conversation.</p>
+          <p className="text-gray-600 mb-8 font-light">Reach out to our HR team - we'd love to start a conversation.</p>
           <Link to="/contact" className="btn-luxury inline-flex items-center gap-2">
             Contact HR Team <ArrowRight size={18} />
           </Link>

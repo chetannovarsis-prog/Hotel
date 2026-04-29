@@ -43,3 +43,22 @@ h1, h2, h3, h4, .font-luxury {
 .btn-luxury {
   @apply px-8 py-3 bg-primary text-white font-semibold transition-all duration-300 hover:bg-accent hover:shadow-lg active:scale-95;
 }
+
+.video-swiper .swiper-pagination {
+  bottom: 0 !important;
+}
+
+.video-swiper .swiper-pagination-bullet {
+  background: rgba(17, 17, 17, 0.25);
+  opacity: 1;
+}
+
+.video-swiper .swiper-pagination-bullet-active {
+  background: #c5a059;
+}
+
+@media (min-width: 768px) {
+  .video-swiper .swiper-pagination {
+    display: none;
+  }
+}

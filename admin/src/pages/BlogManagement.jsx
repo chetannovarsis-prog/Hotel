@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
 import { toast } from 'react-toastify';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Trash2, Edit, FileText, X, Loader2, TrendingUp } from 'lucide-react';
+import api from '../lib/api';
 
 const BlogManagement = () => {
   const [blogs, setBlogs] = useState([]);
@@ -24,7 +24,7 @@ const BlogManagement = () => {
 
   const fetchBlogs = async () => {
     try {
-      const response = await axios.get(`${API_BASE_URL}/api/cms/blogs`);
+      const response = await api.get('/api/cms/blogs');
       setBlogs(response.data);
     } catch (error) {
       console.error('Failed to fetch articles');
@@ -55,17 +55,12 @@ const BlogManagement = () => {
 
   const handleCreateOrUpdate = async (e) => {
     e.preventDefault();
-    const token = localStorage.getItem('hotel_admin_token');
     try {
       if (editingBlog) {
-        await axios.patch(`${API_BASE_URL}/api/cms/blogs/${editingBlog.id}`, formData, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        await api.patch(`/api/cms/blogs/${editingBlog.id}`, formData);
         toast.success('Insight updated successfully');
       } else {
-        await axios.post(`${API_BASE_URL}/api/cms/blogs`, formData, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        await api.post('/api/cms/blogs', formData);
         toast.success('New luxury insight published');
       }
       setIsModalOpen(false);
@@ -77,11 +72,8 @@ const BlogManagement = () => {
 
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to retire this luxury insight? This action cannot be undone.')) {
-      const token = localStorage.getItem('hotel_admin_token');
       try {
-        await axios.delete(`${API_BASE_URL}/api/cms/blogs/${id}`, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        await api.delete(`/api/cms/blogs/${id}`);
         toast.success('Narrative removed from portfolio');
         fetchBlogs();
       } catch (error) {

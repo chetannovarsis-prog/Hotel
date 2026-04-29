@@ -320,10 +320,10 @@ const Gallery = () => {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ duration: 0.3 }}
-              className="relative w-full max-w-6xl max-h-[88vh] rounded-[28px] overflow-hidden bg-neutral-950 shadow-[0_24px_80px_rgba(0,0,0,0.55)] ring-1 ring-white/20"
+              className="relative w-full max-w-xl rounded-[28px] overflow-hidden bg-neutral-950 shadow-[0_24px_80px_rgba(0,0,0,0.55)] ring-1 ring-white/20"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="grid md:grid-cols-[minmax(0,1fr)_320px] h-full max-h-[88vh]">
+              <div className="max-h-[88vh]">
                 <div className="bg-black flex items-center justify-center min-h-[62vh] max-h-[88vh] overflow-hidden">
                   {lightboxItem.type === 'video' ? (
                     <video
@@ -346,7 +346,7 @@ const Gallery = () => {
                   )}
                 </div>
 
-                <div className="hidden md:flex flex-col justify-between bg-[linear-gradient(180deg,#f8f6f1_0%,#efe7d6_100%)] text-accent p-7 border-l border-black/10">
+                {/* <div className="hidden md:flex flex-col justify-between bg-[linear-gradient(180deg,#f8f6f1_0%,#efe7d6_100%)] text-accent p-7 border-l border-black/10">
                   <div>
                     <p className="text-[10px] tracking-[0.34em] uppercase text-accent/70 mb-3">Hotel Green Gallery</p>
                     <h3 className="text-2xl font-luxury leading-tight mb-3">{lightbox.category}</h3>
@@ -359,7 +359,7 @@ const Gallery = () => {
                     <p className="text-xs tracking-[0.22em] uppercase text-accent/60 mb-2">Current Item</p>
                     <p className="text-sm font-medium text-accent/90 line-clamp-3">{lightboxItem.label || 'Hotel Green Experience'}</p>
                   </div>
-                </div>
+                </div> */}
               </div>
             </motion.div>
           </motion.div>

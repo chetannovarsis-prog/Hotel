@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
 import { toast } from 'react-toastify';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -21,6 +20,7 @@ import {
   Bed 
 } from 'lucide-react';
 import LuxurySelect from '../components/LuxurySelect';
+import api from '../lib/api';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -59,7 +59,7 @@ const RoomsManagement = () => {
 
   const fetchRooms = async () => {
     try {
-      const response = await axios.get(`${API_BASE_URL}/api/rooms`);
+      const response = await api.get('/api/rooms');
       setRooms(response.data);
     } catch (error) {
       console.error('Failed to fetch rooms');
@@ -74,17 +74,12 @@ const RoomsManagement = () => {
 
   const handleCreateOrUpdate = async (e) => {
     e.preventDefault();
-    const token = localStorage.getItem('hotel_admin_token');
     try {
       if (editingRoom) {
-        await axios.put(`${API_BASE_URL}/api/rooms/${editingRoom.id}`, formData, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        await api.put(`/api/rooms/${editingRoom.id}`, formData);
         toast.success('Room updated successfully');
       } else {
-        await axios.post(`${API_BASE_URL}/api/rooms`, formData, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        await api.post('/api/rooms', formData);
         toast.success('Room published successfully');
       }
       setIsModalOpen(false);
@@ -110,11 +105,8 @@ const RoomsManagement = () => {
 
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to retire this room?')) {
-      const token = localStorage.getItem('hotel_admin_token');
       try {
-        await axios.delete(`${API_BASE_URL}/api/rooms/${id}`, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        await api.delete(`/api/rooms/${id}`);
         toast.success('Room deleted');
         fetchRooms();
       } catch (error) {
